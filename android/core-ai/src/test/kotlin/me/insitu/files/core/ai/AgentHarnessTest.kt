@@ -409,30 +409,34 @@ class AgentHarnessTest {
     }
 
     @Test
-    fun `CHAT mode exposes only save preference tool and streams text directly`() = runBlocking {
+    fun `CHAT mode exposes read-only file visibility and save preference while blocking write tools`() = runBlocking {
         val executor = fakeExecutor()
-        enqueueSseText("你好，我是你的本地文件助手。")
+        enqueueSseText("你好，我可以看到你的文件列表并帮你查询。")
 
         val events = AgentHarness(gateway(), sampleSkillCatalog()).runTurn(
             conversationId = "conv-chat",
-            userInput = "你好呀",
+            userInput = "看看我的文件列表",
             history = emptyList(),
             mode = AssistantWorkMode.CHAT,
             authorityTier = AssistantAuthorityTier.L1_READ_ONLY,
             userPreferences = listOf("简洁回答"),
-            existingCategoriesSummary = "",
-            workingSetContext = "",
+            existingCategoriesSummary = "- 学习资料（12 项）",
+            workingSetContext = "本机已索引可见文件总数：14439 项",
             fileContexts = emptyList(),
             executor = executor
         ).toList()
 
-        assertEquals("你好，我是你的本地文件助手。", events.filterIsInstance<AgentHarnessEvent.Completed>().single().finalText)
+        assertEquals("你好，我可以看到你的文件列表并帮你查询。", events.filterIsInstance<AgentHarnessEvent.Completed>().single().finalText)
         assertTrue(events.filterIsInstance<AgentHarnessEvent.TextDelta>().isNotEmpty())
         val body = server.takeRequest().body.readUtf8()
         assertTrue(body.contains("save_user_preference"))
-        assertFalse(body.contains("\"name\":\"search_files\""))
+        assertTrue(body.contains("\"name\":\"search_files\""))
+        assertFalse(body.contains("\"name\":\"assign_files_to_category\""))
+        assertFalse(body.contains("\"name\":\"move_file\""))
         assertFalse(body.contains("\"name\":\"load_skill\""))
         assertTrue(body.contains("简洁回答"))
+        assertTrue(body.contains("学习资料"))
+        assertTrue(body.contains("14439"))
     }
 
     @Test

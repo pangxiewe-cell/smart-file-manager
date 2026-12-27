@@ -99,8 +99,10 @@ class AgentHarness(
         val activeSkills = LinkedHashMap<String, AgentSkillSpec>()
         val activeToolNames = LinkedHashSet<String>()
         if (mode == AssistantWorkMode.CHAT) {
+            activeToolNames.addAll(CHAT_READ_ONLY_TOOLS)
             activeToolNames.add(SAVE_PREFERENCE_TOOL)
         } else {
+            activeToolNames.addAll(WORK_CORE_READ_TOOLS)
             for (skill in skillCatalog.matchRelevantSkills(userInput, maxSkills = 2)) {
                 activeSkills[skill.name] = skill
                 activeToolNames.addAll(skill.toolNames)
@@ -413,10 +415,16 @@ class AgentHarness(
         allDefsByName: Map<String, AiToolDefinition>,
         activeToolNames: Set<String>
     ): List<AiToolDefinition> {
-        if (mode == AssistantWorkMode.CHAT) {
-            return listOf(allDefsByName[SAVE_PREFERENCE_TOOL] ?: DEFAULT_SAVE_PREFERENCE_TOOL_DEF)
-        }
         val tools = ArrayList<AiToolDefinition>()
+        if (mode == AssistantWorkMode.CHAT) {
+            for ((name, def) in allDefsByName) {
+                if (name in activeToolNames) tools.add(def)
+            }
+            if (tools.none { it.name == SAVE_PREFERENCE_TOOL }) {
+                tools.add(DEFAULT_SAVE_PREFERENCE_TOOL_DEF)
+            }
+            return tools
+        }
         if (LOAD_SKILL_TOOL in activeToolNames) tools.add(LOAD_SKILL_TOOL_DEF)
         for ((name, def) in allDefsByName) {
             if (name in activeToolNames && name != LOAD_SKILL_TOOL) tools.add(def)
@@ -458,13 +466,20 @@ class AgentHarness(
         }
         if (mode == AssistantWorkMode.CHAT) {
             return buildString {
-                appendLine("你是「原位 InSitu」本地文件助手的轻量对话模式。回答自然、简洁，不堆砌步骤。")
-                appendLine("当用户明确要求记住长期偏好或习惯时，调用 save_user_preference 保存；未确认前不要编造事实。")
-                appendLine("若提及具体文件且已知 fileId，使用 [file:文件ID] 引用。")
+                appendLine("你是「原位 InSitu」本地文件助手的普通对话模式。回答自然、简洁，不堆砌步骤。")
+                appendLine("你可以直接查看本机已索引文件列表：当用户询问手机里有哪些文件、查找文件、看分类或空间占用时，请主动调用 search_files（传空 query 可直接列出最新文件）、list_custom_categories、get_storage_dashboard 或 inspect_file_detail 读取真实结果，绝不要回复“看不到文件列表”。")
+                appendLine("当用户需要新建/修改分类、批量归类或移动/删除文件时，说明当前为只读对话模式并引导切换顶部「查询工作」模式；用户要求记住长期偏好时可调用 save_user_preference。")
+                appendLine("引用具体文件时使用 [file:文件ID]，严禁编造 fileId、文件名或路径。")
                 appendLine("当前权限档位：${authorityTier.name}")
+                appendLine("【已有自定义分类摘要】")
+                appendLine(existingCategoriesSummary.ifBlank { "（暂无）" })
                 appendLine("【用户长期偏好】")
-                append(prefsBlock)
-            }
+                appendLine(prefsBlock)
+                if (workingSetContext.isNotBlank()) {
+                    appendLine("【本机文件概览与当前工作集】")
+                    append(workingSetContext.take(2200))
+                }
+            }.trim()
         }
 
         return buildString {
@@ -499,6 +514,21 @@ class AgentHarness(
     companion object {
         private const val LOAD_SKILL_TOOL: String = "load_skill"
         private const val SAVE_PREFERENCE_TOOL: String = "save_user_preference"
+        private val CHAT_READ_ONLY_TOOLS: Set<String> = setOf(
+            "search_files",
+            "inspect_file_detail",
+            "find_related_files",
+            "find_duplicates_and_residuals",
+            "get_storage_dashboard",
+            "list_custom_categories",
+            "list_user_preferences"
+        )
+        private val WORK_CORE_READ_TOOLS: Set<String> = setOf(
+            "search_files",
+            "inspect_file_detail",
+            "list_custom_categories",
+            "get_storage_dashboard"
+        )
         private const val MAX_OLD_TOOL_OUTPUT_CHARS: Int = 1200
         private const val KEEP_RECENT_TOOL_MESSAGES: Int = 2
         private const val MAX_HISTORY_MESSAGES: Int = 16

@@ -1089,8 +1089,8 @@ class AppAgentSkillExecutor @Inject constructor(
         private val TOOL_DEFINITIONS: List<AiToolDefinition> = listOf(
             AiToolDefinition(
                 name = "search_files",
-                description = "按关键词、分类或扩展名检索本地已索引文件（只读，自动排除高敏文件），返回真实 file_id。",
-                parametersJsonSchema = """{"type":"object","properties":{"query":{"type":"string","description":"文件名或路径关键词"},"category":{"type":"string","description":"虚拟分类，如 image/document/archive/apk/video/audio/other"},"extension":{"type":"string","description":"扩展名过滤，如 pdf、zip、apk"},"limit":{"type":"integer","description":"返回条数上限，默认 10，最大 30"}}}"""
+                description = "检索或浏览本地已索引文件列表（只读，自动排除高敏文件）；query 留空可直接列出最新文件，返回真实 file_id。",
+                parametersJsonSchema = """{"type":"object","properties":{"query":{"type":"string","description":"文件名或路径关键词，可留空以列出最新文件"},"category":{"type":"string","description":"虚拟分类，如 image/document/archive/apk/video/audio/other"},"extension":{"type":"string","description":"扩展名过滤，如 pdf、zip、apk"},"limit":{"type":"integer","description":"返回条数上限，默认 10，最大 30"}}}"""
             ),
             AiToolDefinition(
                 name = "inspect_file_detail",

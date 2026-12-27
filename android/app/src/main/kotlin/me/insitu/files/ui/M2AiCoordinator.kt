@@ -642,7 +642,34 @@ class M2AiCoordinator @Inject constructor(
             }
         }
         val sensitiveIds = contextEntities.filter { it.sensitiveFlag }.map { it.fileId }.toSet()
+        val deviceInventoryBlock = withContext(Dispatchers.IO) {
+            runCatching {
+                val totalIndexed = db.fileDao().countFtsVisible()
+                val recentRows = db.fileDao().listFtsVisible(limit = 20, offset = 0)
+                    .filter { !it.sensitiveFlag }
+                    .take(12)
+                val catMap = if (recentRows.isEmpty()) {
+                    emptyMap()
+                } else {
+                    db.classificationDao().listByFileIds(recentRows.map { it.fileId })
+                        .associateBy { it.fileId }
+                }
+                buildString {
+                    appendLine("本机已索引可见文件总数：$totalIndexed 项（可通过 search_files 检索或按分类列出更多）。")
+                    if (recentRows.isNotEmpty()) {
+                        appendLine("最近更新的文件样本（已排除高敏文件）：")
+                        recentRows.forEachIndexed { idx, f ->
+                            val cat = catMap[f.fileId]?.primaryCategory ?: "OTHER"
+                            appendLine("${idx + 1}. ${f.displayName} [file:${f.fileId}] | $cat | ${f.physicalPath}")
+                        }
+                    }
+                }.trim()
+            }.getOrDefault("")
+        }
         val workingSetContext = buildString {
+            if (deviceInventoryBlock.isNotBlank()) {
+                appendLine(deviceInventoryBlock)
+            }
             for (snapshot in snapshots) {
                 val visibleItems = snapshot.items.filter { it.fileId !in sensitiveIds }
                 if (visibleItems.isEmpty()) continue
