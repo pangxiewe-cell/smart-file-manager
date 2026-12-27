@@ -1,0 +1,3211 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "7ebd7faaac833c1dde17ab4a3935edf3",
+    "entities": [
+      {
+        "tableName": "scan_sources",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source_id` TEXT NOT NULL, `name` TEXT NOT NULL, `channel` TEXT NOT NULL, `root_uri` TEXT NOT NULL, `canonical_root_path` TEXT, `template_id` TEXT, `source_tag` TEXT NOT NULL, `enabled` INTEGER NOT NULL, `max_depth` INTEGER NOT NULL, `max_file_size_bytes` INTEGER NOT NULL, `include_globs_json` TEXT NOT NULL, `exclude_globs_json` TEXT NOT NULL, `status` TEXT NOT NULL, `last_scan_cursor` TEXT, `last_scan_at_ms` INTEGER, `last_error` TEXT, `created_at_ms` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`source_id`))",
+        "fields": [
+          {
+            "fieldPath": "sourceId",
+            "columnName": "source_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channel",
+            "columnName": "channel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rootUri",
+            "columnName": "root_uri",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "canonicalRootPath",
+            "columnName": "canonical_root_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "templateId",
+            "columnName": "template_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceTag",
+            "columnName": "source_tag",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxDepth",
+            "columnName": "max_depth",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxFileSizeBytes",
+            "columnName": "max_file_size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "includeGlobsJson",
+            "columnName": "include_globs_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "excludeGlobsJson",
+            "columnName": "exclude_globs_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastScanCursor",
+            "columnName": "last_scan_cursor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastScanAtMs",
+            "columnName": "last_scan_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastError",
+            "columnName": "last_error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "source_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_scan_sources_channel_canon",
+            "unique": true,
+            "columnNames": [
+              "channel",
+              "canonical_root_path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_scan_sources_channel_canon` ON `${TABLE_NAME}` (`channel`, `canonical_root_path`)"
+          },
+          {
+            "name": "idx_scan_sources_status",
+            "unique": false,
+            "columnNames": [
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_scan_sources_status` ON `${TABLE_NAME}` (`status`)"
+          }
+        ]
+      },
+      {
+        "tableName": "files",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`file_id` TEXT NOT NULL, `physical_path` TEXT NOT NULL, `display_name` TEXT NOT NULL, `extension` TEXT NOT NULL, `mime_type` TEXT, `magic_type` TEXT, `extension_mismatch` INTEGER NOT NULL, `content_uri` TEXT, `volume_id` TEXT NOT NULL, `inode` INTEGER, `size_bytes` INTEGER NOT NULL, `mtime_ms` INTEGER NOT NULL, `quick_xxhash64` TEXT, `content_hash` TEXT, `sha256` TEXT, `simhash64` TEXT, `state` TEXT NOT NULL, `content_version` INTEGER NOT NULL, `source_id` TEXT, `channel` TEXT NOT NULL, `source_tag` TEXT NOT NULL, `is_inbox_copy` INTEGER NOT NULL, `sensitive_flag` INTEGER NOT NULL, `protected_flag` INTEGER NOT NULL, `protect_reason` TEXT, `is_favorite` INTEGER NOT NULL, `user_tags_json` TEXT NOT NULL, `parse_status` TEXT NOT NULL, `stability_pending_since_ms` INTEGER, `stability_observed_mtime_ms` INTEGER, `parse_error_code` TEXT, `parse_retry_count` INTEGER NOT NULL, `missing_since_ms` INTEGER, `last_opened_at_ms` INTEGER, `first_seen_at_ms` INTEGER NOT NULL, `last_seen_at_ms` INTEGER NOT NULL, PRIMARY KEY(`file_id`), FOREIGN KEY(`source_id`) REFERENCES `scan_sources`(`source_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "physicalPath",
+            "columnName": "physical_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "display_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extension",
+            "columnName": "extension",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mimeType",
+            "columnName": "mime_type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "magicType",
+            "columnName": "magic_type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extensionMismatch",
+            "columnName": "extension_mismatch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentUri",
+            "columnName": "content_uri",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "volumeId",
+            "columnName": "volume_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inode",
+            "columnName": "inode",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sizeBytes",
+            "columnName": "size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mtimeMs",
+            "columnName": "mtime_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quickXxhash64",
+            "columnName": "quick_xxhash64",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "simhash64",
+            "columnName": "simhash64",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentVersion",
+            "columnName": "content_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "source_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "channel",
+            "columnName": "channel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceTag",
+            "columnName": "source_tag",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isInboxCopy",
+            "columnName": "is_inbox_copy",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensitiveFlag",
+            "columnName": "sensitive_flag",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protectedFlag",
+            "columnName": "protected_flag",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protectReason",
+            "columnName": "protect_reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isFavorite",
+            "columnName": "is_favorite",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "userTagsJson",
+            "columnName": "user_tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parseStatus",
+            "columnName": "parse_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stabilityPendingSinceMs",
+            "columnName": "stability_pending_since_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stabilityObservedMtimeMs",
+            "columnName": "stability_observed_mtime_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "parseErrorCode",
+            "columnName": "parse_error_code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parseRetryCount",
+            "columnName": "parse_retry_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "missingSinceMs",
+            "columnName": "missing_since_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastOpenedAtMs",
+            "columnName": "last_opened_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "firstSeenAtMs",
+            "columnName": "first_seen_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSeenAtMs",
+            "columnName": "last_seen_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "file_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_files_physical_path_unique",
+            "unique": true,
+            "columnNames": [
+              "physical_path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_files_physical_path_unique` ON `${TABLE_NAME}` (`physical_path`)"
+          },
+          {
+            "name": "idx_files_state",
+            "unique": false,
+            "columnNames": [
+              "state"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_state` ON `${TABLE_NAME}` (`state`)"
+          },
+          {
+            "name": "idx_files_content_hash",
+            "unique": false,
+            "columnNames": [
+              "content_hash"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_content_hash` ON `${TABLE_NAME}` (`content_hash`)"
+          },
+          {
+            "name": "idx_files_volume_inode",
+            "unique": false,
+            "columnNames": [
+              "volume_id",
+              "inode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_volume_inode` ON `${TABLE_NAME}` (`volume_id`, `inode`)"
+          },
+          {
+            "name": "idx_files_size_quickhash",
+            "unique": false,
+            "columnNames": [
+              "size_bytes",
+              "quick_xxhash64"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_size_quickhash` ON `${TABLE_NAME}` (`size_bytes`, `quick_xxhash64`)"
+          },
+          {
+            "name": "idx_files_source_tag",
+            "unique": false,
+            "columnNames": [
+              "source_tag"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_source_tag` ON `${TABLE_NAME}` (`source_tag`)"
+          },
+          {
+            "name": "idx_files_mtime",
+            "unique": false,
+            "columnNames": [
+              "mtime_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_mtime` ON `${TABLE_NAME}` (`mtime_ms`)"
+          },
+          {
+            "name": "idx_files_source_id",
+            "unique": false,
+            "columnNames": [
+              "source_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_source_id` ON `${TABLE_NAME}` (`source_id`)"
+          },
+          {
+            "name": "idx_files_parse_status",
+            "unique": false,
+            "columnNames": [
+              "parse_status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_files_parse_status` ON `${TABLE_NAME}` (`parse_status`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "scan_sources",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "source_id"
+            ],
+            "referencedColumns": [
+              "source_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "content_blobs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`content_hash` TEXT NOT NULL, `normalized_text` TEXT NOT NULL, `ocr_text` TEXT NOT NULL, `normalized_sha256` TEXT, `char_count` INTEGER NOT NULL, `truncated` INTEGER NOT NULL, `needs_ocr` INTEGER NOT NULL, `parse_state` TEXT NOT NULL, `parser_version` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`content_hash`))",
+        "fields": [
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedText",
+            "columnName": "normalized_text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ocrText",
+            "columnName": "ocr_text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedSha256",
+            "columnName": "normalized_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "charCount",
+            "columnName": "char_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "truncated",
+            "columnName": "truncated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "needsOcr",
+            "columnName": "needs_ocr",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parseState",
+            "columnName": "parse_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parserVersion",
+            "columnName": "parser_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "content_hash"
+          ]
+        }
+      },
+      {
+        "tableName": "virtual_classifications",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`file_id` TEXT NOT NULL, `primary_category` TEXT NOT NULL, `sub_category` TEXT, `aux_tags_json` TEXT NOT NULL, `resource_type` TEXT NOT NULL, `host_app_desc` TEXT, `recognition_source` TEXT NOT NULL, `confidence` REAL NOT NULL, `matched_rules_json` TEXT NOT NULL, `evidence_json` TEXT NOT NULL, `manual_override` INTEGER NOT NULL, `protection_unlocked_by_user` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`file_id`), FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryCategory",
+            "columnName": "primary_category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subCategory",
+            "columnName": "sub_category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "auxTagsJson",
+            "columnName": "aux_tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resourceType",
+            "columnName": "resource_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hostAppDesc",
+            "columnName": "host_app_desc",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "recognitionSource",
+            "columnName": "recognition_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedRulesJson",
+            "columnName": "matched_rules_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evidenceJson",
+            "columnName": "evidence_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "manualOverride",
+            "columnName": "manual_override",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protectionUnlockedByUser",
+            "columnName": "protection_unlocked_by_user",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "file_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_vc_primary_sub",
+            "unique": false,
+            "columnNames": [
+              "primary_category",
+              "sub_category"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_vc_primary_sub` ON `${TABLE_NAME}` (`primary_category`, `sub_category`)"
+          },
+          {
+            "name": "idx_vc_manual_override",
+            "unique": false,
+            "columnNames": [
+              "manual_override"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_vc_manual_override` ON `${TABLE_NAME}` (`manual_override`)"
+          },
+          {
+            "name": "idx_vc_resource_type",
+            "unique": false,
+            "columnNames": [
+              "resource_type"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_vc_resource_type` ON `${TABLE_NAME}` (`resource_type`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "files",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "file_metadata_ext",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`file_id` TEXT NOT NULL, `apk_package` TEXT, `apk_version_name` TEXT, `apk_version_code` INTEGER, `apk_min_sdk` INTEGER, `apk_target_sdk` INTEGER, `apk_label` TEXT, `apk_format_kind` TEXT, `apk_install_state` TEXT, `archive_entry_count` INTEGER, `archive_uncompressed_bytes` INTEGER, `archive_features_json` TEXT NOT NULL, `exif_json` TEXT, `media_duration_ms` INTEGER, `media_width` INTEGER, `media_height` INTEGER, `torrent_meta_json` TEXT, `torrent_info_hash` TEXT, `torrent_total_bytes` INTEGER, `torrent_file_count` INTEGER, PRIMARY KEY(`file_id`), FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apkPackage",
+            "columnName": "apk_package",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apkVersionName",
+            "columnName": "apk_version_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apkVersionCode",
+            "columnName": "apk_version_code",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "apkMinSdk",
+            "columnName": "apk_min_sdk",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "apkTargetSdk",
+            "columnName": "apk_target_sdk",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "apkLabel",
+            "columnName": "apk_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apkFormatKind",
+            "columnName": "apk_format_kind",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apkInstallState",
+            "columnName": "apk_install_state",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "archiveEntryCount",
+            "columnName": "archive_entry_count",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "archiveUncompressedBytes",
+            "columnName": "archive_uncompressed_bytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "archiveFeaturesJson",
+            "columnName": "archive_features_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exifJson",
+            "columnName": "exif_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "mediaDurationMs",
+            "columnName": "media_duration_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "mediaWidth",
+            "columnName": "media_width",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "mediaHeight",
+            "columnName": "media_height",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "torrentMetaJson",
+            "columnName": "torrent_meta_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "torrentInfoHash",
+            "columnName": "torrent_info_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "torrentTotalBytes",
+            "columnName": "torrent_total_bytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "torrentFileCount",
+            "columnName": "torrent_file_count",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "file_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_ext_apk_package",
+            "unique": false,
+            "columnNames": [
+              "apk_package"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_ext_apk_package` ON `${TABLE_NAME}` (`apk_package`)"
+          },
+          {
+            "name": "idx_ext_apk_state",
+            "unique": false,
+            "columnNames": [
+              "apk_install_state"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_ext_apk_state` ON `${TABLE_NAME}` (`apk_install_state`)"
+          },
+          {
+            "name": "idx_ext_torrent_infohash",
+            "unique": false,
+            "columnNames": [
+              "torrent_info_hash"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_ext_torrent_infohash` ON `${TABLE_NAME}` (`torrent_info_hash`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "files",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "archive_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`entry_id` TEXT NOT NULL, `file_id` TEXT NOT NULL, `entry_kind` TEXT NOT NULL, `inner_path` TEXT NOT NULL, `inner_name` TEXT NOT NULL, `uncompressed_size` INTEGER NOT NULL, `compressed_size` INTEGER NOT NULL, `crc32` INTEGER, `is_dir` INTEGER NOT NULL, `feature_hit` TEXT, PRIMARY KEY(`entry_id`), FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "entryId",
+            "columnName": "entry_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entryKind",
+            "columnName": "entry_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "innerPath",
+            "columnName": "inner_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "innerName",
+            "columnName": "inner_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uncompressedSize",
+            "columnName": "uncompressed_size",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "compressedSize",
+            "columnName": "compressed_size",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "crc32",
+            "columnName": "crc32",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isDir",
+            "columnName": "is_dir",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "featureHit",
+            "columnName": "feature_hit",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "entry_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_archive_file_id",
+            "unique": false,
+            "columnNames": [
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_archive_file_id` ON `${TABLE_NAME}` (`file_id`)"
+          },
+          {
+            "name": "idx_archive_inner_name",
+            "unique": false,
+            "columnNames": [
+              "inner_name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_archive_inner_name` ON `${TABLE_NAME}` (`inner_name`)"
+          },
+          {
+            "name": "idx_archive_file_kind_path",
+            "unique": true,
+            "columnNames": [
+              "file_id",
+              "entry_kind",
+              "inner_path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_archive_file_kind_path` ON `${TABLE_NAME}` (`file_id`, `entry_kind`, `inner_path`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "files",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "content_segments",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`segment_id` TEXT NOT NULL, `content_hash` TEXT NOT NULL, `origin_file_id` TEXT, `seq` INTEGER NOT NULL, `page_no` INTEGER, `timestamp_ms` INTEGER, `kind` TEXT NOT NULL, `normalized_text` TEXT NOT NULL, PRIMARY KEY(`segment_id`), FOREIGN KEY(`content_hash`) REFERENCES `content_blobs`(`content_hash`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "segmentId",
+            "columnName": "segment_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originFileId",
+            "columnName": "origin_file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "seq",
+            "columnName": "seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pageNo",
+            "columnName": "page_no",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "timestampMs",
+            "columnName": "timestamp_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedText",
+            "columnName": "normalized_text",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "segment_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_segments_content_hash",
+            "unique": false,
+            "columnNames": [
+              "content_hash"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_segments_content_hash` ON `${TABLE_NAME}` (`content_hash`)"
+          },
+          {
+            "name": "idx_segments_origin_file",
+            "unique": false,
+            "columnNames": [
+              "origin_file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_segments_origin_file` ON `${TABLE_NAME}` (`origin_file_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "content_blobs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "content_hash"
+            ],
+            "referencedColumns": [
+              "content_hash"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "annotations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`annotation_id` TEXT NOT NULL, `file_id` TEXT NOT NULL, `content_hash` TEXT, `content_version` INTEGER NOT NULL, `role` TEXT NOT NULL, `alias` TEXT, `remark` TEXT NOT NULL, `tags_json` TEXT NOT NULL, `importance` INTEGER NOT NULL, `clean_score` REAL, `content_sha256` TEXT, `model` TEXT, `prompt_version` TEXT, `schema_version` TEXT NOT NULL, `is_manual` INTEGER NOT NULL, `is_current` INTEGER NOT NULL, `created_at_ms` INTEGER NOT NULL, PRIMARY KEY(`annotation_id`), FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "annotationId",
+            "columnName": "annotation_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contentVersion",
+            "columnName": "content_version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "role",
+            "columnName": "role",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alias",
+            "columnName": "alias",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "remark",
+            "columnName": "remark",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tagsJson",
+            "columnName": "tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importance",
+            "columnName": "importance",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cleanScore",
+            "columnName": "clean_score",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "contentSha256",
+            "columnName": "content_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "promptVersion",
+            "columnName": "prompt_version",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schema_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isManual",
+            "columnName": "is_manual",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCurrent",
+            "columnName": "is_current",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "annotation_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_annotations_file_current",
+            "unique": false,
+            "columnNames": [
+              "file_id",
+              "is_current"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_annotations_file_current` ON `${TABLE_NAME}` (`file_id`, `is_current`)"
+          },
+          {
+            "name": "idx_annotations_content_hash",
+            "unique": false,
+            "columnNames": [
+              "content_hash"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_annotations_content_hash` ON `${TABLE_NAME}` (`content_hash`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "files",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "ai_cache",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cache_key` TEXT NOT NULL, `response_json` TEXT NOT NULL, `token_cost` INTEGER NOT NULL, `model` TEXT NOT NULL, `task_type` TEXT NOT NULL, `prompt_version` TEXT NOT NULL, `schema_version` TEXT NOT NULL, `created_at_ms` INTEGER NOT NULL, `expires_at_ms` INTEGER, PRIMARY KEY(`cache_key`))",
+        "fields": [
+          {
+            "fieldPath": "cacheKey",
+            "columnName": "cache_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "responseJson",
+            "columnName": "response_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tokenCost",
+            "columnName": "token_cost",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "taskType",
+            "columnName": "task_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "promptVersion",
+            "columnName": "prompt_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schema_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiresAtMs",
+            "columnName": "expires_at_ms",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cache_key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_ai_cache_task_model",
+            "unique": false,
+            "columnNames": [
+              "task_type",
+              "model"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_ai_cache_task_model` ON `${TABLE_NAME}` (`task_type`, `model`)"
+          },
+          {
+            "name": "idx_ai_cache_expires",
+            "unique": false,
+            "columnNames": [
+              "expires_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_ai_cache_expires` ON `${TABLE_NAME}` (`expires_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "conversations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`conv_id` TEXT NOT NULL, `title` TEXT NOT NULL, `pinned` INTEGER NOT NULL, `last_model` TEXT, `created_at_ms` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`conv_id`))",
+        "fields": [
+          {
+            "fieldPath": "convId",
+            "columnName": "conv_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pinned",
+            "columnName": "pinned",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastModel",
+            "columnName": "last_model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "conv_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_conversations_updated",
+            "unique": false,
+            "columnNames": [
+              "updated_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_conversations_updated` ON `${TABLE_NAME}` (`updated_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "messages",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`msg_id` TEXT NOT NULL, `conv_id` TEXT NOT NULL, `role` TEXT NOT NULL, `content` TEXT NOT NULL, `tool_calls_json` TEXT, `tool_result_json` TEXT, `result_refs_json` TEXT NOT NULL, `token_input` INTEGER NOT NULL, `token_output` INTEGER NOT NULL, `is_estimated` INTEGER NOT NULL, `cost_est_micros` INTEGER, `model` TEXT, `status` TEXT NOT NULL, `created_at_ms` INTEGER NOT NULL, PRIMARY KEY(`msg_id`), FOREIGN KEY(`conv_id`) REFERENCES `conversations`(`conv_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "msgId",
+            "columnName": "msg_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "convId",
+            "columnName": "conv_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "role",
+            "columnName": "role",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "content",
+            "columnName": "content",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "toolCallsJson",
+            "columnName": "tool_calls_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "toolResultJson",
+            "columnName": "tool_result_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resultRefsJson",
+            "columnName": "result_refs_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tokenInput",
+            "columnName": "token_input",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tokenOutput",
+            "columnName": "token_output",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isEstimated",
+            "columnName": "is_estimated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "costEstMicros",
+            "columnName": "cost_est_micros",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "msg_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_messages_conv_time",
+            "unique": false,
+            "columnNames": [
+              "conv_id",
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_messages_conv_time` ON `${TABLE_NAME}` (`conv_id`, `created_at_ms`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "conversations",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "conv_id"
+            ],
+            "referencedColumns": [
+              "conv_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "working_sets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`set_id` TEXT NOT NULL, `conv_id` TEXT NOT NULL, `turn_index` INTEGER NOT NULL, `items_json` TEXT NOT NULL, `last_single_file_id` TEXT, `created_at_ms` INTEGER NOT NULL, PRIMARY KEY(`set_id`), FOREIGN KEY(`conv_id`) REFERENCES `conversations`(`conv_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "setId",
+            "columnName": "set_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "convId",
+            "columnName": "conv_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "turnIndex",
+            "columnName": "turn_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemsJson",
+            "columnName": "items_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSingleFileId",
+            "columnName": "last_single_file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "set_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_working_sets_conv_turn",
+            "unique": true,
+            "columnNames": [
+              "conv_id",
+              "turn_index"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_working_sets_conv_turn` ON `${TABLE_NAME}` (`conv_id`, `turn_index`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "conversations",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "conv_id"
+            ],
+            "referencedColumns": [
+              "conv_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "pending_actions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`action_id` TEXT NOT NULL, `action_type` TEXT NOT NULL, `creator` TEXT NOT NULL, `requires_pending` INTEGER NOT NULL, `state` TEXT NOT NULL, `idempotency_key` TEXT NOT NULL, `batch_id` TEXT, `undo_of_action_id` TEXT, `total_count` INTEGER NOT NULL, `total_bytes` INTEGER NOT NULL, `payload_json` TEXT NOT NULL, `created_at_ms` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, `expires_at_ms` INTEGER NOT NULL, `confirmed_at_ms` INTEGER, `finished_at_ms` INTEGER, PRIMARY KEY(`action_id`))",
+        "fields": [
+          {
+            "fieldPath": "actionId",
+            "columnName": "action_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionType",
+            "columnName": "action_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creator",
+            "columnName": "creator",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "requiresPending",
+            "columnName": "requires_pending",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idempotencyKey",
+            "columnName": "idempotency_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batchId",
+            "columnName": "batch_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "undoOfActionId",
+            "columnName": "undo_of_action_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "totalCount",
+            "columnName": "total_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalBytes",
+            "columnName": "total_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payload_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiresAtMs",
+            "columnName": "expires_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confirmedAtMs",
+            "columnName": "confirmed_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "finishedAtMs",
+            "columnName": "finished_at_ms",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "action_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_pending_idempotency_unique",
+            "unique": true,
+            "columnNames": [
+              "idempotency_key"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_pending_idempotency_unique` ON `${TABLE_NAME}` (`idempotency_key`)"
+          },
+          {
+            "name": "idx_pending_state",
+            "unique": false,
+            "columnNames": [
+              "state"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_pending_state` ON `${TABLE_NAME}` (`state`)"
+          },
+          {
+            "name": "idx_pending_batch",
+            "unique": false,
+            "columnNames": [
+              "batch_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_pending_batch` ON `${TABLE_NAME}` (`batch_id`)"
+          },
+          {
+            "name": "idx_pending_expires",
+            "unique": false,
+            "columnNames": [
+              "expires_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_pending_expires` ON `${TABLE_NAME}` (`expires_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "pending_action_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`item_id` TEXT NOT NULL, `action_id` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `file_id` TEXT, `source_path` TEXT NOT NULL, `target_path` TEXT, `size_bytes` INTEGER NOT NULL, `mtime_ms` INTEGER NOT NULL, `content_hash` TEXT, `quick_xxhash64` TEXT, `conflict_strategy` TEXT NOT NULL, `item_state` TEXT NOT NULL, `result_path` TEXT, `recycle_id` TEXT, `error_message` TEXT, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`item_id`), FOREIGN KEY(`action_id`) REFERENCES `pending_actions`(`action_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "itemId",
+            "columnName": "item_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionId",
+            "columnName": "action_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourcePath",
+            "columnName": "source_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetPath",
+            "columnName": "target_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sizeBytes",
+            "columnName": "size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mtimeMs",
+            "columnName": "mtime_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "quickXxhash64",
+            "columnName": "quick_xxhash64",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "conflictStrategy",
+            "columnName": "conflict_strategy",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemState",
+            "columnName": "item_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resultPath",
+            "columnName": "result_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "recycleId",
+            "columnName": "recycle_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "errorMessage",
+            "columnName": "error_message",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "item_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_pai_action_ordinal",
+            "unique": true,
+            "columnNames": [
+              "action_id",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_pai_action_ordinal` ON `${TABLE_NAME}` (`action_id`, `ordinal`)"
+          },
+          {
+            "name": "idx_pai_file_id",
+            "unique": false,
+            "columnNames": [
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_pai_file_id` ON `${TABLE_NAME}` (`file_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "pending_actions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "action_id"
+            ],
+            "referencedColumns": [
+              "action_id"
+            ]
+          },
+          {
+            "table": "files",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "active_file_locks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`file_id` TEXT NOT NULL, `action_id` TEXT NOT NULL, `locked_at_ms` INTEGER NOT NULL, PRIMARY KEY(`file_id`), FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`action_id`) REFERENCES `pending_actions`(`action_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionId",
+            "columnName": "action_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lockedAtMs",
+            "columnName": "locked_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "file_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_active_locks_action",
+            "unique": false,
+            "columnNames": [
+              "action_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_active_locks_action` ON `${TABLE_NAME}` (`action_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "files",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          },
+          {
+            "table": "pending_actions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "action_id"
+            ],
+            "referencedColumns": [
+              "action_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "recycle_bin",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recycle_id` TEXT NOT NULL, `action_id` TEXT NOT NULL, `file_id` TEXT, `original_path` TEXT NOT NULL, `trash_path` TEXT NOT NULL, `volume_id` TEXT NOT NULL, `original_name` TEXT NOT NULL, `size_bytes` INTEGER NOT NULL, `sha256` TEXT, `content_hash` TEXT, `deleted_at_ms` INTEGER NOT NULL, `retain_until_ms` INTEGER NOT NULL, `state` TEXT NOT NULL, `restored_path` TEXT, PRIMARY KEY(`recycle_id`), FOREIGN KEY(`action_id`) REFERENCES `pending_actions`(`action_id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`file_id`) REFERENCES `files`(`file_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "recycleId",
+            "columnName": "recycle_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionId",
+            "columnName": "action_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "originalPath",
+            "columnName": "original_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trashPath",
+            "columnName": "trash_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volumeId",
+            "columnName": "volume_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originalName",
+            "columnName": "original_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sizeBytes",
+            "columnName": "size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deletedAtMs",
+            "columnName": "deleted_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retainUntilMs",
+            "columnName": "retain_until_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "restoredPath",
+            "columnName": "restored_path",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recycle_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_recycle_trash_path_unique",
+            "unique": true,
+            "columnNames": [
+              "trash_path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_recycle_trash_path_unique` ON `${TABLE_NAME}` (`trash_path`)"
+          },
+          {
+            "name": "idx_recycle_state_retain",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "retain_until_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_recycle_state_retain` ON `${TABLE_NAME}` (`state`, `retain_until_ms`)"
+          },
+          {
+            "name": "idx_recycle_action",
+            "unique": false,
+            "columnNames": [
+              "action_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_recycle_action` ON `${TABLE_NAME}` (`action_id`)"
+          },
+          {
+            "name": "idx_recycle_file",
+            "unique": false,
+            "columnNames": [
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_recycle_file` ON `${TABLE_NAME}` (`file_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "pending_actions",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "action_id"
+            ],
+            "referencedColumns": [
+              "action_id"
+            ]
+          },
+          {
+            "table": "files",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "file_id"
+            ],
+            "referencedColumns": [
+              "file_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "action_logs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`log_id` TEXT NOT NULL, `action_id` TEXT, `item_id` TEXT, `undo_of_action_id` TEXT, `action_type` TEXT NOT NULL, `trigger_source` TEXT NOT NULL, `event_kind` TEXT NOT NULL, `file_id` TEXT, `source_path` TEXT, `target_path` TEXT, `result` TEXT NOT NULL, `error_reason` TEXT, `bytes_affected` INTEGER NOT NULL, `cross_volume` INTEGER NOT NULL, `channel` TEXT NOT NULL, `created_at_ms` INTEGER NOT NULL, `tz_offset_min` INTEGER NOT NULL, PRIMARY KEY(`log_id`))",
+        "fields": [
+          {
+            "fieldPath": "logId",
+            "columnName": "log_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionId",
+            "columnName": "action_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "itemId",
+            "columnName": "item_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "undoOfActionId",
+            "columnName": "undo_of_action_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actionType",
+            "columnName": "action_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "triggerSource",
+            "columnName": "trigger_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eventKind",
+            "columnName": "event_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourcePath",
+            "columnName": "source_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "targetPath",
+            "columnName": "target_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "result",
+            "columnName": "result",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorReason",
+            "columnName": "error_reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bytesAffected",
+            "columnName": "bytes_affected",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "crossVolume",
+            "columnName": "cross_volume",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channel",
+            "columnName": "channel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tzOffsetMin",
+            "columnName": "tz_offset_min",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "log_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_action_logs_created",
+            "unique": false,
+            "columnNames": [
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_action_logs_created` ON `${TABLE_NAME}` (`created_at_ms`)"
+          },
+          {
+            "name": "idx_action_logs_action",
+            "unique": false,
+            "columnNames": [
+              "action_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_action_logs_action` ON `${TABLE_NAME}` (`action_id`)"
+          },
+          {
+            "name": "idx_action_logs_type_time",
+            "unique": false,
+            "columnNames": [
+              "action_type",
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_action_logs_type_time` ON `${TABLE_NAME}` (`action_type`, `created_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "privacy_rules",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rule_id` TEXT NOT NULL, `layer` TEXT NOT NULL, `name` TEXT NOT NULL, `pattern_type` TEXT NOT NULL, `patterns_json` TEXT NOT NULL, `extensions_json` TEXT NOT NULL, `builtin_detector` TEXT, `outbound_scope` TEXT NOT NULL, `builtin` INTEGER NOT NULL, `locked_public` INTEGER NOT NULL, `enabled` INTEGER NOT NULL, `priority` INTEGER NOT NULL, `max_scan_chars` INTEGER NOT NULL, `created_at_ms` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`rule_id`))",
+        "fields": [
+          {
+            "fieldPath": "ruleId",
+            "columnName": "rule_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "layer",
+            "columnName": "layer",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patternType",
+            "columnName": "pattern_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patternsJson",
+            "columnName": "patterns_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extensionsJson",
+            "columnName": "extensions_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "builtinDetector",
+            "columnName": "builtin_detector",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outboundScope",
+            "columnName": "outbound_scope",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "builtin",
+            "columnName": "builtin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lockedPublic",
+            "columnName": "locked_public",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priority",
+            "columnName": "priority",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxScanChars",
+            "columnName": "max_scan_chars",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rule_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_privacy_layer_enabled",
+            "unique": false,
+            "columnNames": [
+              "layer",
+              "enabled"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_privacy_layer_enabled` ON `${TABLE_NAME}` (`layer`, `enabled`)"
+          }
+        ]
+      },
+      {
+        "tableName": "outbound_audit_logs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`audit_id` TEXT NOT NULL, `created_at_ms` INTEGER NOT NULL, `target_kind` TEXT NOT NULL, `host` TEXT, `provider_id` TEXT, `provider_name` TEXT, `model` TEXT, `role` TEXT NOT NULL, `purpose` TEXT NOT NULL, `related_file_id` TEXT, `conv_id` TEXT, `payload_chars` INTEGER NOT NULL, `est_tokens` INTEGER NOT NULL, `actual_tokens` INTEGER, `is_estimated` INTEGER NOT NULL, `desensitize_counts_json` TEXT NOT NULL, `privacy_decision` TEXT NOT NULL, `matched_rule_ids_json` TEXT NOT NULL, `http_status` INTEGER, `error_type` TEXT, `latency_ms` INTEGER NOT NULL, `cache_hit` INTEGER NOT NULL, `result` TEXT NOT NULL, `retry_count` INTEGER NOT NULL, PRIMARY KEY(`audit_id`))",
+        "fields": [
+          {
+            "fieldPath": "auditId",
+            "columnName": "audit_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetKind",
+            "columnName": "target_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "host",
+            "columnName": "host",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "providerId",
+            "columnName": "provider_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "providerName",
+            "columnName": "provider_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "role",
+            "columnName": "role",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purpose",
+            "columnName": "purpose",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "relatedFileId",
+            "columnName": "related_file_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "convId",
+            "columnName": "conv_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payloadChars",
+            "columnName": "payload_chars",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estTokens",
+            "columnName": "est_tokens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualTokens",
+            "columnName": "actual_tokens",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isEstimated",
+            "columnName": "is_estimated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "desensitizeCountsJson",
+            "columnName": "desensitize_counts_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "privacyDecision",
+            "columnName": "privacy_decision",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedRuleIdsJson",
+            "columnName": "matched_rule_ids_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "httpStatus",
+            "columnName": "http_status",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "errorType",
+            "columnName": "error_type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "latencyMs",
+            "columnName": "latency_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cacheHit",
+            "columnName": "cache_hit",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "result",
+            "columnName": "result",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retryCount",
+            "columnName": "retry_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "audit_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_outbound_created",
+            "unique": false,
+            "columnNames": [
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_outbound_created` ON `${TABLE_NAME}` (`created_at_ms`)"
+          },
+          {
+            "name": "idx_outbound_role_time",
+            "unique": false,
+            "columnNames": [
+              "role",
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_outbound_role_time` ON `${TABLE_NAME}` (`role`, `created_at_ms`)"
+          },
+          {
+            "name": "idx_outbound_model_time",
+            "unique": false,
+            "columnNames": [
+              "model",
+              "created_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_outbound_model_time` ON `${TABLE_NAME}` (`model`, `created_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "token_usage_ledger",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`period_type` TEXT NOT NULL, `period_key` TEXT NOT NULL, `scope` TEXT NOT NULL, `reserved_tokens` INTEGER NOT NULL, `used_tokens` INTEGER NOT NULL, `limit_tokens` INTEGER NOT NULL, `warn_notified` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`period_type`, `period_key`, `scope`))",
+        "fields": [
+          {
+            "fieldPath": "periodType",
+            "columnName": "period_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodKey",
+            "columnName": "period_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scope",
+            "columnName": "scope",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reservedTokens",
+            "columnName": "reserved_tokens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usedTokens",
+            "columnName": "used_tokens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "limitTokens",
+            "columnName": "limit_tokens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "warnNotified",
+            "columnName": "warn_notified",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "period_type",
+            "period_key",
+            "scope"
+          ]
+        }
+      },
+      {
+        "tableName": "budget_reservations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`reservation_id` TEXT NOT NULL, `scope` TEXT NOT NULL, `day_key` TEXT NOT NULL, `month_key` TEXT NOT NULL, `reserved_tokens` INTEGER NOT NULL, `state` TEXT NOT NULL, `audit_id` TEXT, `created_at_ms` INTEGER NOT NULL, `expires_at_ms` INTEGER NOT NULL, PRIMARY KEY(`reservation_id`))",
+        "fields": [
+          {
+            "fieldPath": "reservationId",
+            "columnName": "reservation_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scope",
+            "columnName": "scope",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dayKey",
+            "columnName": "day_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "monthKey",
+            "columnName": "month_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reservedTokens",
+            "columnName": "reserved_tokens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "auditId",
+            "columnName": "audit_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expiresAtMs",
+            "columnName": "expires_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "reservation_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_budget_res_state",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "expires_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_budget_res_state` ON `${TABLE_NAME}` (`state`, `expires_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "app_signature_rules",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rule_id` TEXT NOT NULL, `rule_kind` TEXT NOT NULL, `package_name` TEXT, `dir_pattern` TEXT, `signature_json` TEXT NOT NULL, `priority` INTEGER NOT NULL, `enabled` INTEGER NOT NULL, `pack_version` TEXT NOT NULL, PRIMARY KEY(`rule_id`))",
+        "fields": [
+          {
+            "fieldPath": "ruleId",
+            "columnName": "rule_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ruleKind",
+            "columnName": "rule_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageName",
+            "columnName": "package_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dirPattern",
+            "columnName": "dir_pattern",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "signatureJson",
+            "columnName": "signature_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priority",
+            "columnName": "priority",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packVersion",
+            "columnName": "pack_version",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rule_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_sig_rules_kind",
+            "unique": false,
+            "columnNames": [
+              "rule_kind",
+              "enabled"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_sig_rules_kind` ON `${TABLE_NAME}` (`rule_kind`, `enabled`)"
+          },
+          {
+            "name": "idx_sig_rules_pkg",
+            "unique": false,
+            "columnNames": [
+              "package_name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_sig_rules_pkg` ON `${TABLE_NAME}` (`package_name`)"
+          }
+        ]
+      },
+      {
+        "tableName": "residual_candidates",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`candidate_id` TEXT NOT NULL, `rule_id` TEXT, `path` TEXT NOT NULL, `package_name` TEXT NOT NULL, `app_label` TEXT, `confidence` TEXT NOT NULL, `size_bytes` INTEGER NOT NULL, `file_count` INTEGER NOT NULL, `has_user_assets` INTEGER NOT NULL, `asset_summary_json` TEXT NOT NULL, `matched_evidence_json` TEXT NOT NULL, `channel` TEXT NOT NULL, `default_checked` INTEGER NOT NULL, `protected_flag` INTEGER NOT NULL, `last_scanned_at_ms` INTEGER NOT NULL, PRIMARY KEY(`candidate_id`), FOREIGN KEY(`rule_id`) REFERENCES `app_signature_rules`(`rule_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "candidateId",
+            "columnName": "candidate_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ruleId",
+            "columnName": "rule_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "path",
+            "columnName": "path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageName",
+            "columnName": "package_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appLabel",
+            "columnName": "app_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sizeBytes",
+            "columnName": "size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileCount",
+            "columnName": "file_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasUserAssets",
+            "columnName": "has_user_assets",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "assetSummaryJson",
+            "columnName": "asset_summary_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedEvidenceJson",
+            "columnName": "matched_evidence_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channel",
+            "columnName": "channel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultChecked",
+            "columnName": "default_checked",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protectedFlag",
+            "columnName": "protected_flag",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastScannedAtMs",
+            "columnName": "last_scanned_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "candidate_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_residual_path_unique",
+            "unique": true,
+            "columnNames": [
+              "path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_residual_path_unique` ON `${TABLE_NAME}` (`path`)"
+          },
+          {
+            "name": "idx_residual_rule_id",
+            "unique": false,
+            "columnNames": [
+              "rule_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_residual_rule_id` ON `${TABLE_NAME}` (`rule_id`)"
+          },
+          {
+            "name": "idx_residual_pkg",
+            "unique": false,
+            "columnNames": [
+              "package_name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_residual_pkg` ON `${TABLE_NAME}` (`package_name`)"
+          },
+          {
+            "name": "idx_residual_conf",
+            "unique": false,
+            "columnNames": [
+              "confidence",
+              "has_user_assets"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_residual_conf` ON `${TABLE_NAME}` (`confidence`, `has_user_assets`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "app_signature_rules",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rule_id"
+            ],
+            "referencedColumns": [
+              "rule_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "stalled_fragments",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fragment_id` TEXT NOT NULL, `path` TEXT NOT NULL, `volume_id` TEXT NOT NULL, `parent_dir` TEXT NOT NULL, `fragment_ext` TEXT NOT NULL, `client_hint` TEXT NOT NULL, `size_bytes` INTEGER NOT NULL, `mtime_ms` INTEGER NOT NULL, `last_seen_at_ms` INTEGER NOT NULL, PRIMARY KEY(`fragment_id`))",
+        "fields": [
+          {
+            "fieldPath": "fragmentId",
+            "columnName": "fragment_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "path",
+            "columnName": "path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volumeId",
+            "columnName": "volume_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parentDir",
+            "columnName": "parent_dir",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fragmentExt",
+            "columnName": "fragment_ext",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clientHint",
+            "columnName": "client_hint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sizeBytes",
+            "columnName": "size_bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mtimeMs",
+            "columnName": "mtime_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSeenAtMs",
+            "columnName": "last_seen_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fragment_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_stalled_fragments_path_unique",
+            "unique": true,
+            "columnNames": [
+              "path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `idx_stalled_fragments_path_unique` ON `${TABLE_NAME}` (`path`)"
+          },
+          {
+            "name": "idx_stalled_fragments_mtime",
+            "unique": false,
+            "columnNames": [
+              "mtime_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_stalled_fragments_mtime` ON `${TABLE_NAME}` (`mtime_ms`)"
+          },
+          {
+            "name": "idx_stalled_fragments_parent",
+            "unique": false,
+            "columnNames": [
+              "parent_dir"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_stalled_fragments_parent` ON `${TABLE_NAME}` (`parent_dir`)"
+          }
+        ]
+      },
+      {
+        "tableName": "custom_categories",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`category_path` TEXT NOT NULL, `parent_path` TEXT, `display_name` TEXT NOT NULL, `memory_hint` TEXT NOT NULL, `created_by` TEXT NOT NULL, `sort_order` INTEGER NOT NULL, `file_count` INTEGER NOT NULL, `created_at_ms` INTEGER NOT NULL, PRIMARY KEY(`category_path`))",
+        "fields": [
+          {
+            "fieldPath": "categoryPath",
+            "columnName": "category_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parentPath",
+            "columnName": "parent_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "display_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "memoryHint",
+            "columnName": "memory_hint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdBy",
+            "columnName": "created_by",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sort_order",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileCount",
+            "columnName": "file_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "created_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "category_path"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_custom_categories_parent",
+            "unique": false,
+            "columnNames": [
+              "parent_path"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_custom_categories_parent` ON `${TABLE_NAME}` (`parent_path`)"
+          },
+          {
+            "name": "idx_custom_categories_sort",
+            "unique": false,
+            "columnNames": [
+              "sort_order"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_custom_categories_sort` ON `${TABLE_NAME}` (`sort_order`)"
+          }
+        ]
+      },
+      {
+        "tableName": "file_custom_categories",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`file_id` TEXT NOT NULL, `category_path` TEXT NOT NULL, `source` TEXT NOT NULL, `confidence` REAL NOT NULL, `memory_note` TEXT NOT NULL, `status` TEXT NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`file_id`, `category_path`))",
+        "fields": [
+          {
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoryPath",
+            "columnName": "category_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "memoryNote",
+            "columnName": "memory_note",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "file_id",
+            "category_path"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_fcc_category_status",
+            "unique": false,
+            "columnNames": [
+              "category_path",
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_fcc_category_status` ON `${TABLE_NAME}` (`category_path`, `status`)"
+          },
+          {
+            "name": "idx_fcc_file_id",
+            "unique": false,
+            "columnNames": [
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_fcc_file_id` ON `${TABLE_NAME}` (`file_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "file_relations",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`src_file_id` TEXT NOT NULL, `dst_file_id` TEXT NOT NULL, `relation_type` TEXT NOT NULL, `weight` REAL NOT NULL, `reason` TEXT NOT NULL, PRIMARY KEY(`src_file_id`, `dst_file_id`))",
+        "fields": [
+          {
+            "fieldPath": "srcFileId",
+            "columnName": "src_file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dstFileId",
+            "columnName": "dst_file_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "relationType",
+            "columnName": "relation_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weight",
+            "columnName": "weight",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "src_file_id",
+            "dst_file_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_file_relations_dst",
+            "unique": false,
+            "columnNames": [
+              "dst_file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_file_relations_dst` ON `${TABLE_NAME}` (`dst_file_id`)"
+          },
+          {
+            "name": "idx_file_relations_type",
+            "unique": false,
+            "columnNames": [
+              "relation_type"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_file_relations_type` ON `${TABLE_NAME}` (`relation_type`)"
+          }
+        ]
+      },
+      {
+        "tableName": "tag_prototypes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`category_path` TEXT NOT NULL, `keyword_weights_json` TEXT NOT NULL, `ext_weights_json` TEXT NOT NULL, `source_weights_json` TEXT NOT NULL, `positive_count` INTEGER NOT NULL, `negative_count` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`category_path`))",
+        "fields": [
+          {
+            "fieldPath": "categoryPath",
+            "columnName": "category_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "keywordWeightsJson",
+            "columnName": "keyword_weights_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extWeightsJson",
+            "columnName": "ext_weights_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceWeightsJson",
+            "columnName": "source_weights_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "positiveCount",
+            "columnName": "positive_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "negativeCount",
+            "columnName": "negative_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "category_path"
+          ]
+        }
+      },
+      {
+        "tableName": "dir_scan_checkpoints",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`dir_path` TEXT NOT NULL, `last_scan_at_ms` INTEGER NOT NULL, `file_count` INTEGER NOT NULL, `scan_cursor` TEXT, `updated_at_ms` INTEGER NOT NULL, PRIMARY KEY(`dir_path`))",
+        "fields": [
+          {
+            "fieldPath": "dirPath",
+            "columnName": "dir_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastScanAtMs",
+            "columnName": "last_scan_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileCount",
+            "columnName": "file_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scanCursor",
+            "columnName": "scan_cursor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "dir_path"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7ebd7faaac833c1dde17ab4a3935edf3')"
+    ]
+  }
+}

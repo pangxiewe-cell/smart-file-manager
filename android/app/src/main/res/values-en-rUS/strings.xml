@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InSitu</string>
+
+    <!-- Bottom 3-tab navigation & settings entry -->
+    <string name="tab_classify">Space</string>
+    <string name="tab_chat">Assistant</string>
+    <string name="tab_clean">Board</string>
+    <string name="tab_govern">Settings</string>
+    <string name="tab_settings">Settings</string>
+    <string name="settings_open_cd">Open settings</string>
+    <string name="settings_back_cd">Back</string>
+
+    <!-- One-tap permission onboarding -->
+    <string name="auto_permission_title">Enable file access &amp; notifications</string>
+    <string name="auto_permission_message">InSitu needs All files access to index files on this device and notification permission to show indexing progress. Files stay on your device and are never moved automatically.</string>
+    <string name="auto_permission_confirm">Enable all permissions</string>
+    <string name="auto_permission_later">Not now</string>
+    <string name="custom_category_created">Created virtual category "%1$s"</string>
+    <string name="custom_category_deleted">Removed virtual category "%1$s"; files untouched</string>
+    <string name="custom_category_assigned">Assigned to "%1$s"</string>
+    <string name="custom_category_assign_failed">Could not assign to category. Please retry.</string>
+    <string name="custom_cluster_done">Clustering finished: %1$d categories, %2$d assignments updated</string>
+    <string name="custom_cluster_analyzing">Analyzing your files and generating custom categories…</string>
+    <string name="custom_cluster_preview_done">AI created %1$d custom categories and suggested %2$d files</string>
+    <string name="custom_cluster_empty">No new category suggestions right now</string>
+    <string name="custom_suggestions_accepted">Accepted %1$d smart suggestions</string>
+    <string name="custom_suggestions_rejected">Ignored %1$d smart suggestions</string>
+    <string name="residual_preview_empty">No uninstall leftover items available to preview</string>
+
+    <!-- Share inbox screen (L0 inbox) -->
+    <string name="share_inbox_title">Share to InSitu</string>
+    <string name="share_inbox_summary">Received %1$d file reference(s) ready for the inbox.</string>
+    <string name="share_inbox_empty">No file content was found in this share. Please choose share again from the source app.</string>
+    <string name="share_inbox_policy_note">Files are copied only into the InSitu inbox folder and indexed locally. Source files stay untouched; move or cleanup actions always require a separate preview and confirmation.</string>
+    <string name="share_inbox_close">Close</string>
+
+    <string name="share_inbox_working">Safely copying files to the inbox…</string>
+    <string name="share_inbox_result_success">%1$d file(s) added to the inbox</string>
+    <string name="share_inbox_result_partial">%1$d added, %2$d failed</string>
+    <string name="share_inbox_result_failed">Inbox copy failed. See Govern → Diagnostic Log for the reason.</string>
+    <string name="share_inbox_insufficient_space">Not enough storage space; inbox copy cancelled. See Govern → Diagnostic Log for details.</string>
+
+    <!-- Index progress notification channel -->
+    <string name="channel_index_progress_name">Index progress</string>
+    <string name="channel_index_progress_desc">Shows progress notifications for local indexing started by you.</string>
+    <string name="index_notification_title">InSitu indexing</string>
+    <string name="index_notification_preparing">Preparing local index…</string>
+    <string name="index_notification_scanning">Indexing: %1$d scanned, %2$d newly indexed</string>
+    <string name="index_notification_done">Index complete: %1$d scanned, %2$d newly indexed</string>
+    <string name="index_notification_stopped">Indexing stopped</string>
+    <string name="index_notification_failed">Indexing did not finish and exited safely</string>
+    <string name="index_notification_action_stop">Stop</string>
+
+    <!-- Startup fallback -->
+    <string name="boot_failed">Local index initialization did not finish. Please retry.</string>
+    <string name="boot_retry">Retry</string>
+    <string name="boot_copy_error">Copy error details</string>
+
+    <!-- Storage permission gate & scan hints -->
+    <string name="storage_permission_denied_scan_l0">All files access not granted; indexed the InSitu inbox only</string>
+    <string name="storage_settings_unavailable">Could not open system authorization page. Please enable All files access for InSitu in system Settings.</string>
+    <string name="permission_guide_text">Granting All files access lets InSitu scan Downloads, Documents, DCIM and common netdisk folders. Without it, only the InSitu inbox is indexed.</string>
+    <string name="sources_summary">%1$d scan source(s) registered (%2$d L1 shared folders): %3$s</string>
+    <string name="sources_empty">No shared scan sources registered yet. Grant All files access to include Downloads and common netdisk folders.</string>
+    <string name="physical_browser_guide">Browse physical folders in the system directory picker; InSitu only reads and never modifies files there.</string>
+    <string name="physical_browser_unavailable">No system directory picker available; you can browse folders in the system Files app</string>
+    <string name="failure_queue_summary">%1$d source(s) need attention. Tap Rescan to retry.</string>
+    <string name="failure_queue_empty">No scan issues need attention right now</string>
+    <string name="share_inbox_info_text">Choose Share or Open with InSitu from another app. Files are copied into the app-private InSitu inbox and indexed locally without changing the original.</string>
+    <string name="scan_started_l1">Shared-folder scan started; progress and category counts update live</string>
+    <string name="scan_failed_see_diag">Scan did not finish. See Govern → Diagnostic Log for the reason.</string>
+    <string name="scan_completed_summary">Scan complete: %1$d items indexed (%2$d s)</string>
+    <string name="scan_timeout_summary">Scan paused at time limit after indexing %1$d items. Tap rescan to continue.</string>
+    <string name="scan_cancelled_summary">Scan stopped. Completed local index entries are kept.</string>
+    <string name="scan_stage_running">Scanning local files</string>
+    <string name="byok_save_success">Model configuration and API key saved securely</string>
+    <string name="byok_save_failed">Failed to save API key. Copy diagnostic logs to troubleshoot.</string>
+    <string name="govern_self_check_issue">Self-check found an issue. See Govern → Diagnostic Log for details.</string>
+    <string name="govern_self_check_ok">Access and engine OK: all files access enabled · %1$d items indexed</string>
+    <string name="govern_self_check_missing_permission">All files access is missing; opening the system authorization page</string>
+    <string name="govern_self_check_db_not_ready">Local database needs repair. Copy diagnostic logs to troubleshoot.</string>
+    <string name="govern_open_all_files_settings_note">Opening system "All files access" settings</string>
+    <string name="govern_copy_success">Diagnostic report copied to clipboard</string>
+    <string name="govern_copy_failed">Could not copy the diagnostic report</string>
+    <string name="govern_share_failed">Could not share the diagnostic log</string>
+    <string name="govern_share_log_title">Share diagnostic log</string>
+    <string name="govern_last_scan_summary">Last scan: %1$s, %2$d file(s) indexed</string>
+    <string name="preview_open_failed">Could not open or share this file. See Govern → Diagnostic Log for details.</string>
+</resources>

@@ -1,0 +1,324 @@
+{
+  "kind": "residual_rules",
+  "schema_version": "1.0",
+  "metadata": {
+    "name": "原位卸载残留包名目录映射特征库（P1 预留首版）",
+    "author": "InSitu Contributors",
+    "description": "采用 SD Maid SE 社区式目录映射包名思路：包名未安装且命中目录特征才进入候选，低置信与含用户资产目录默认不勾选，Android/data 仅限 L3 Shizuku 只读。",
+    "license": "Apache-2.0",
+    "exported_at": "2026-12-24T00:00:00+08:00"
+  },
+  "minimum_stage": "P1",
+  "detection_policy": {
+    "require_package_not_installed": true,
+    "require_query_all_packages": true,
+    "never_touch_mod_resources": true,
+    "privacy_rule_exclusion": true,
+    "default_check_low_confidence": false,
+    "default_check_user_assets": false,
+    "android_data_channel_allowed": "L3_SHIZUKU"
+  },
+  "user_asset_extensions": [
+    "jpg",
+    "jpeg",
+    "png",
+    "gif",
+    "webp",
+    "mp4",
+    "mov",
+    "mkv",
+    "mp3",
+    "m4a",
+    "wav",
+    "pdf",
+    "doc",
+    "docx",
+    "xls",
+    "xlsx",
+    "ppt",
+    "pptx",
+    "txt",
+    "md",
+    "zip"
+  ],
+  "mappings": [
+    {
+      "rule_id": "res.tencent.wechat",
+      "package_name": "com.tencent.mm",
+      "app_hint": "微信（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.tencent.mm",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "MicroMsg",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        },
+        {
+          "root": "DOWNLOAD",
+          "pattern": "WeiXin/*",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "共享存储接收目录极易含用户图片与文档，默认 LOW 且不勾选；Android/data 精确包名目录仅 Shizuku 只读发现并进入 Pending Action 预览。"
+    },
+    {
+      "rule_id": "res.tencent.qq",
+      "package_name": "com.tencent.mobileqq",
+      "app_hint": "QQ（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.tencent.mobileqq",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "Tencent/QQfile_recv",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "QQfile_recv 通常为用户接收的文件资产；触发 user_asset_extensions 时强制告警并默认不勾选，Android/data 仅 Shizuku 只读。"
+    },
+    {
+      "rule_id": "res.baidu.netdisk",
+      "package_name": "com.baidu.netdisk",
+      "app_hint": "百度网盘（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.baidu.netdisk",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "BaiduNetdisk",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "BaiduNetdiskDownload",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "公开下载目录存放的几乎都是用户云端取回文件，绝不直接勾选；仅 Android/data 包名目录作高置信候选，且仅 Shizuku 通道。"
+    },
+    {
+      "rule_id": "res.quark.browser",
+      "package_name": "com.quark.browser",
+      "app_hint": "夸克（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.quark.browser",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "Quark",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "Quark/Download 为用户下载落点，默认 LOW 并触发资产检测；Android/data 精确目录限 L3_SHIZUKU 只读。"
+    },
+    {
+      "rule_id": "res.xunlei.download",
+      "package_name": "com.xunlei.downloadprovider",
+      "app_hint": "迅雷（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.xunlei.downloadprovider",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "DOWNLOAD",
+          "pattern": "ThunderDownload/*",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "ThunderDownload 中可能含做种文件与用户下载成品，须遵守 seeding_no_move 只读原则与资产告警，默认不勾选。"
+    },
+    {
+      "rule_id": "res.mojang.minecraftpe",
+      "package_name": "com.mojang.minecraftpe",
+      "app_hint": "Minecraft 基岩版（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.mojang.minecraftpe",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "games/com.mojang",
+          "match_type": "GLOB",
+          "confidence": "MEDIUM",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "可能含世界存档与模组依赖资源；命中 app_signature_rules 保护或 user_asset_extensions 时强制排除清理，Android/data 仅 Shizuku 只读。"
+    },
+    {
+      "rule_id": "res.videolan.vlc",
+      "package_name": "org.videolan.vlc",
+      "app_hint": "VLC 播放器（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "org.videolan.vlc",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "VLC",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "VLC 目录多为封面缓存但可能混放媒体文件，触发资产检测后默认不勾选；Android/data 精确包名限 L3_SHIZUKU。"
+    },
+    {
+      "rule_id": "res.mozilla.firefox",
+      "package_name": "org.mozilla.firefox",
+      "app_hint": "Firefox 浏览器（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "org.mozilla.firefox",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "DOWNLOAD",
+          "pattern": "Firefox*",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "DOWNLOAD 下模糊前缀可能误伤用户下载文件，固定 LOW 且默认不勾选；ANDROID_DATA 仅 Shizuku 只读发现。"
+    },
+    {
+      "rule_id": "res.adobe.reader",
+      "package_name": "com.adobe.reader",
+      "app_hint": "Adobe Acrobat Reader（已卸载后的残留目录特征）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.adobe.reader",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "DOWNLOAD",
+          "pattern": "Adobe*",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "PDF 与文档类用户资产高风险目录，命中 user_asset_extensions 即告警并默认不勾选；ANDROID_DATA 限 L3_SHIZUKU 只读。"
+    },
+    {
+      "rule_id": "res.example.legacygame",
+      "package_name": "com.example.legacygame",
+      "app_hint": "示例已卸载单机游戏（虚构包名仅作特征格式示范）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.example.legacygame",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "STORAGE_ROOT",
+          "pattern": "LegacyGameData",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "MEDIUM",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "Android/data/<package> 精确目录高置信仅限 Shizuku 只读发现并引导；根目录同名文件夹可能被复用故降为 MEDIUM。"
+    },
+    {
+      "rule_id": "res.example.oldplayer",
+      "package_name": "com.example.oldplayer",
+      "app_hint": "示例已卸载本地播放器（虚构包名仅作特征格式示范）",
+      "dir_patterns": [
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.example.oldplayer",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        },
+        {
+          "root": "DOWNLOAD",
+          "pattern": "OldPlayerCache_*",
+          "match_type": "GLOB",
+          "confidence": "LOW",
+          "channel_allowed": "L1"
+        }
+      ],
+      "evidence_note": "Download 下模糊前缀匹配默认 LOW，含缓存图片或下载视频时触发用户资产告警，默认绝不勾选。"
+    },
+    {
+      "rule_id": "res.example.demoeditor",
+      "package_name": "com.example.demoeditor",
+      "app_hint": "示例已卸载创作工具（虚构包名仅作特征格式示范）",
+      "dir_patterns": [
+        {
+          "root": "PICTURES",
+          "pattern": "DemoEditor",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "MEDIUM",
+          "channel_allowed": "L1"
+        },
+        {
+          "root": "ANDROID_DATA",
+          "pattern": "com.example.demoeditor",
+          "match_type": "EXACT_DIRNAME",
+          "confidence": "HIGH",
+          "channel_allowed": "L3_SHIZUKU"
+        }
+      ],
+      "evidence_note": "Pictures/DemoEditor 极可能含用户导出的作品图片，强制触发 has_user_assets 检测与资产告警，即使包名已卸载也默认不勾选。"
+    }
+  ]
+}

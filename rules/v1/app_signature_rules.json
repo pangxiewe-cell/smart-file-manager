@@ -1,0 +1,505 @@
+{
+  "kind": "app_signature_rules",
+  "schema_version": "1.0",
+  "metadata": {
+    "name": "原位软件与游戏模组/依赖资源特征签名库（首版生产版）",
+    "author": "InSitu Contributors",
+    "description": "含 ZIP/APK/RAR/7Z/PDF/PNG/JPEG/MP4/ELF/GGUF/ONNX/TTF/OTF 文件头指纹、模组专用扩展名与目录特征、ZIP 内部清单组合证据及 APK/APKS/XAPK 分包识别；所有规则排除 APK 上下文防误判。",
+    "license": "Apache-2.0",
+    "exported_at": "2026-12-24T00:00:00+08:00"
+  },
+  "rule_kind": "MOD_RESOURCE",
+  "rules": [
+    {
+      "rule_id": "sig.magic.zip_container",
+      "name": "ZIP 容器 Magic Bytes（PK 家族）",
+      "enabled": true,
+      "priority": 900,
+      "resource_type": "unknown",
+      "confidence": 0.1,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [
+          { "hex": "504b0304", "offset": 0 },
+          { "hex": "504b0506", "offset": 0 },
+          { "hex": "504b0708", "offset": 0 }
+        ],
+        "extensions": ["zip", "jar"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "文件头容器证据，低置信仅用于 ZIP 家族识别；模组保护须叠加 zip_entries_* 专属清单"
+    },
+    {
+      "rule_id": "sig.magic.apk_zip_container",
+      "name": "APK ZIP 容器 Magic Bytes",
+      "enabled": true,
+      "priority": 900,
+      "resource_type": "unknown",
+      "confidence": 0.12,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "504b0304", "offset": 0 }],
+        "extensions": ["apk"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "APK 本质上也是 ZIP 魔数，须结合 AndroidManifest.xml/classes.dex 归 APK 家族并排除模组判定"
+    },
+    {
+      "rule_id": "sig.magic.rar_container",
+      "name": "RAR 压缩包 Magic Bytes（526172211a07）",
+      "enabled": true,
+      "priority": 900,
+      "resource_type": "unknown",
+      "confidence": 0.1,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "526172211a07", "offset": 0 }],
+        "extensions": ["rar", "cbr"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "压缩包格式探针证据，与模组/依赖资源无关，仅低置信文件头指纹"
+    },
+    {
+      "rule_id": "sig.magic.7z_container",
+      "name": "7Z 压缩包 Magic Bytes（377abcaf271c）",
+      "enabled": true,
+      "priority": 900,
+      "resource_type": "unknown",
+      "confidence": 0.1,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "377abcaf271c", "offset": 0 }],
+        "extensions": ["7z"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "7-Zip 格式探针证据，仅用于文件头识别与扩展名纠偏"
+    },
+    {
+      "rule_id": "sig.magic.pdf_header",
+      "name": "PDF 文档 Magic Bytes（255044462d）",
+      "enabled": true,
+      "priority": 950,
+      "resource_type": "unknown",
+      "confidence": 0.05,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "255044462d", "offset": 0 }],
+        "extensions": ["pdf"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "文档格式探针证据，用于伪装扩展名纠偏，不作为模组保护依据"
+    },
+    {
+      "rule_id": "sig.magic.png_header",
+      "name": "PNG 图片 Magic Bytes（89504e470d0a1a0a）",
+      "enabled": true,
+      "priority": 950,
+      "resource_type": "unknown",
+      "confidence": 0.05,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "89504e470d0a1a0a", "offset": 0 }],
+        "extensions": ["png"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "图片格式探针证据，用于扩展名一致性校验，不作为模组保护依据"
+    },
+    {
+      "rule_id": "sig.magic.jpeg_header",
+      "name": "JPEG 图片 Magic Bytes（ffd8ff）",
+      "enabled": true,
+      "priority": 950,
+      "resource_type": "unknown",
+      "confidence": 0.05,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "ffd8ff", "offset": 0 }],
+        "extensions": ["jpg", "jpeg"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "图片格式探针证据，用于扩展名一致性校验，不作为模组保护依据"
+    },
+    {
+      "rule_id": "sig.magic.mp4_ftyp",
+      "name": "MP4/ISO-BMFF 文件头（偏移 4 处 ftyp）",
+      "enabled": true,
+      "priority": 950,
+      "resource_type": "unknown",
+      "confidence": 0.05,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "66747970", "offset": 4 }],
+        "extensions": ["mp4", "m4v", "mov", "m4a"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "由偏移 4 的 ftyp box 结合 brand 区分视频 MP4 与音频 M4A"
+    },
+    {
+      "rule_id": "sig.magic.elf_native",
+      "name": "原生动态库 so（ELF Magic 7f454c46）",
+      "enabled": true,
+      "priority": 45,
+      "resource_type": "software_resource",
+      "confidence": 0.86,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "7f454c46", "offset": 0 }],
+        "extensions": ["so"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "解包或导出的 ELF 共享库，常被模拟器/模组框架依赖"
+    },
+    {
+      "rule_id": "sig.magic.gguf_model",
+      "name": "GGUF 大语言模型权重（Magic GGUF）",
+      "enabled": true,
+      "priority": 15,
+      "resource_type": "offline_model",
+      "confidence": 0.99,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "47475546", "offset": 0 }],
+        "extensions": ["gguf"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "llama.cpp 等本地 LLM 推理离线模型，改名也按 GGUF 魔数识别"
+    },
+    {
+      "rule_id": "sig.magic.onnx_container",
+      "name": "ONNX 端侧模型（protobuf 无固定魔数，按扩展与目录）",
+      "enabled": true,
+      "priority": 35,
+      "resource_type": "offline_model",
+      "confidence": 0.84,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["onnx", "ort"],
+        "dir_globs": ["*models*", "*ai*model*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "ONNX 为 protobuf 容器无固定文件头魔数，由扩展名与模型目录联合识别并做 protobuf 头校验"
+    },
+    {
+      "rule_id": "sig.magic.ttf_font",
+      "name": "TrueType 字体 Magic Bytes（00010000）",
+      "enabled": true,
+      "priority": 40,
+      "resource_type": "font",
+      "confidence": 0.97,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "00010000", "offset": 0 }],
+        "extensions": ["ttf"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "TrueType 字库文件，避免误删导致第三方编辑工具字体缺失"
+    },
+    {
+      "rule_id": "sig.magic.otf_font",
+      "name": "OpenType 字体 Magic Bytes（4f54544f）",
+      "enabled": true,
+      "priority": 40,
+      "resource_type": "font",
+      "confidence": 0.97,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "4f54544f", "offset": 0 }],
+        "extensions": ["otf"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "OpenType CFF 字库文件，避免误删导致第三方编辑工具字体缺失"
+    },
+    {
+      "rule_id": "mod.zip.pack_mcmeta",
+      "name": "Minecraft 资源包/行为包 pack.mcmeta 清单",
+      "enabled": true,
+      "priority": 10,
+      "resource_type": "resource_pack",
+      "confidence": 0.96,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["pack.mcmeta"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Minecraft 基岩版/Java版资源或行为包清单"
+    },
+    {
+      "rule_id": "mod.zip.fabric_mod_json",
+      "name": "Fabric Mod fabric.mod.json 清单",
+      "enabled": true,
+      "priority": 10,
+      "resource_type": "mod",
+      "confidence": 0.97,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["fabric.mod.json"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Minecraft Fabric 模组（通常为 jar 或 zip 容器）"
+    },
+    {
+      "rule_id": "mod.zip.quilt_mod_json",
+      "name": "Quilt Mod quilt.mod.json 清单",
+      "enabled": true,
+      "priority": 11,
+      "resource_type": "mod",
+      "confidence": 0.97,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["quilt.mod.json"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Minecraft Quilt 模组"
+    },
+    {
+      "rule_id": "mod.zip.forge_mods_toml",
+      "name": "Forge/NeoForge META-INF/mods.toml 清单",
+      "enabled": true,
+      "priority": 12,
+      "resource_type": "mod",
+      "confidence": 0.96,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["META-INF/mods.toml", "META-INF/neoforge.mods.toml"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Minecraft Forge / NeoForge 模组描述清单"
+    },
+    {
+      "rule_id": "mod.zip.mcmod_info",
+      "name": "旧版 Forge mcmod.info 与 modinfo 清单",
+      "enabled": true,
+      "priority": 15,
+      "resource_type": "mod",
+      "confidence": 0.92,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["mcmod.info", "modinfo"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "游戏模组描述清单（modinfo / mcmod.info）"
+    },
+    {
+      "rule_id": "mod.zip.manifest_json_gated",
+      "name": "manifest.json 条件模组规则（需 Minecraft pack_format 或伴随特征）",
+      "enabled": true,
+      "priority": 60,
+      "resource_type": "resource_pack",
+      "confidence": 0.82,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_any": ["manifest.json"]
+      },
+      "manifest_proof_policy": "REQUIRE_MINECRAFT_PACK_FORMAT_OR_SIBLING",
+      "host_app_hint": "仅当 manifest.json 含 pack_format 或同包有 pack.mcmeta/pack.png 时命中，避免普通文档 ZIP 误判"
+    },
+    {
+      "rule_id": "apk.zip.android_manifest_marker",
+      "name": "APK 家族清单特征（AndroidManifest.xml / classes.dex / resources.arsc）",
+      "enabled": true,
+      "priority": 20,
+      "resource_type": "unknown",
+      "confidence": 0.95,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["apk", "zip", "apks", "xapk", "apkm"],
+        "zip_entries_any": ["AndroidManifest.xml", "classes.dex", "resources.arsc"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "APK 家族识别与模组排除护栏，单凭 AndroidManifest.xml 绝不判为模组"
+    },
+    {
+      "rule_id": "apk.zip.resources_arsc_combo",
+      "name": "APK 双清单硬证据（AndroidManifest.xml + resources.arsc）",
+      "enabled": true,
+      "priority": 18,
+      "resource_type": "unknown",
+      "confidence": 0.98,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "zip_entries_all": ["AndroidManifest.xml", "resources.arsc"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "组合命中时强制归 APK 一级类并排除 MOD_RESOURCE 保护"
+    },
+    {
+      "rule_id": "apk.split.apks_bundle",
+      "name": "APKS / APKM 分包安装包识别",
+      "enabled": true,
+      "priority": 16,
+      "resource_type": "unknown",
+      "confidence": 0.95,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["apks", "apkm"],
+        "zip_entries_any": ["manifest.json", "base.apk", "split_config.apk"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "APKS/APKM 分包容器内通常含 base.apk 与多个 split_*.apk，归 APK 家族"
+    },
+    {
+      "rule_id": "apk.split.xapk_bundle",
+      "name": "XAPK 分包安装包识别",
+      "enabled": true,
+      "priority": 16,
+      "resource_type": "unknown",
+      "confidence": 0.95,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["xapk"],
+        "zip_entries_any": ["manifest.json", "base.apk"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "XAPK 由 manifest.json + base.apk + 分包 APK 组成，按 apk_format_kind=XAPK 处理"
+    },
+    {
+      "rule_id": "apk.zip.disguised_extension",
+      "name": "伪装扩展名 APK 纠偏（ZIP 头 + AndroidManifest.xml + classes.dex）",
+      "enabled": true,
+      "priority": 17,
+      "resource_type": "unknown",
+      "confidence": 0.9,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "504b0304", "offset": 0 }],
+        "zip_entries_all": ["AndroidManifest.xml", "classes.dex"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "改名为 .zip/.pdf 的安装包按真实格式纠偏为 APK 并标记扩展名异常"
+    },
+    {
+      "rule_id": "mod.ext.mcpack_mcworld_mcaddon",
+      "name": "Minecraft 基岩版专用包后缀组合",
+      "enabled": true,
+      "priority": 20,
+      "resource_type": "resource_pack",
+      "confidence": 0.94,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["mcpack", "mcworld", "mcaddon", "mcmeta"],
+        "dir_globs": ["*Minecraft*", "*games/com.mojang*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Minecraft 基岩版扩展包/世界/附加包与清单元数据"
+    },
+    {
+      "rule_id": "mod.obb.android_expansion",
+      "name": "Android OBB 扩展数据包",
+      "enabled": true,
+      "priority": 25,
+      "resource_type": "obb",
+      "confidence": 0.94,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["obb"],
+        "dir_globs": ["*Android/obb/*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "游戏或大型应用扩展数据包（主 obb 或补丁 obb），挪走会导致游戏启动失败"
+    },
+    {
+      "rule_id": "mod.game.pak",
+      "name": "游戏 PAK 资源数据包",
+      "enabled": true,
+      "priority": 30,
+      "resource_type": "data_pack",
+      "confidence": 0.88,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["pak"],
+        "dir_globs": ["*Content/Paks*", "*Paks*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "UE/各类游戏 PAK 资源包（挪走会导致游戏资源缺失）"
+    },
+    {
+      "rule_id": "mod.game.vpk_magic",
+      "name": "Valve VPK 资源包（Magic 3412aa55）",
+      "enabled": true,
+      "priority": 25,
+      "resource_type": "resource_pack",
+      "confidence": 0.95,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "magic_signatures": [{ "hex": "3412aa55", "offset": 0 }],
+        "extensions": ["vpk"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Valve Source 引擎游戏资源包"
+    },
+    {
+      "rule_id": "mod.model.safetensors_ext",
+      "name": "Safetensors 扩散/生成模型权重",
+      "enabled": true,
+      "priority": 30,
+      "resource_type": "offline_model",
+      "confidence": 0.9,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["safetensors"],
+        "dir_globs": ["*models*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "Stable Diffusion 等生成式模型权重文件"
+    },
+    {
+      "rule_id": "mod.font.ttf_otf_ext",
+      "name": "字体资源扩展名补充规则（ttf / otf）",
+      "enabled": true,
+      "priority": 42,
+      "resource_type": "font",
+      "confidence": 0.9,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "extensions": ["ttf", "otf"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "字体资源文件（与 Magic Bytes 规则互补，覆盖头部损坏样本）"
+    },
+    {
+      "rule_id": "mod.dir.mod_frameworks",
+      "name": "模组与依赖资源目录特征（仅目录证据低置信）",
+      "enabled": true,
+      "priority": 800,
+      "resource_type": "plugin",
+      "confidence": 0.45,
+      "protected_by_default": true,
+      "exclude_if_apk": true,
+      "match": {
+        "dir_globs": ["*mods*", "*games/com.mojang*"]
+      },
+      "manifest_proof_policy": "NONE",
+      "host_app_hint": "仅目录特征按 3.4 节压到 ≤0.6 进入待确认保护，绝不单凭目录名高置信判模组"
+    }
+  ]
+}

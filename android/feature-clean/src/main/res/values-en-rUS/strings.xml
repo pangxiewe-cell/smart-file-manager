@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">Dashboard</string>
+    <string name="clean_subtitle">Storage and clutter overview. Every action is previewed first.</string>
+    <string name="insitu_clean_dashboard_headline">%1$s organized</string>
+    <string name="insitu_clean_dashboard_subtitle">Device used %1$s / %2$s · System &amp; app private %3$s · Available %4$s</string>
+    <string name="insitu_clean_device_storage_title">Device storage</string>
+    <string name="insitu_clean_device_storage_used">Used %1$s / Total %2$s</string>
+    <string name="insitu_clean_kpi_indexed">Organized files</string>
+    <string name="insitu_clean_kpi_apps">App usage</string>
+    <string name="insitu_clean_kpi_system">System &amp; reserved</string>
+    <string name="insitu_clean_kpi_free">Available</string>
+    <string name="insitu_clean_usage_unauthorized">Not authorized</string>
+    <string name="insitu_clean_view_exact_apps">View exact app usage</string>
+    <string name="insitu_clean_top_apps_ranking">App storage ranking (Top %1$d)</string>
+    <string name="insitu_clean_top_apps_expand_all">Show all (%1$d apps)</string>
+    <string name="insitu_clean_top_apps_collapse">Collapse</string>
+    <string name="insitu_clean_top_apps_empty_hint">Usage access is granted, but no app details are available yet</string>
+    <string name="insitu_clean_top_apps_refresh">Refresh stats</string>
+    <string name="insitu_clean_app_storage_parts">App %1$s · Data %2$s · Cache %3$s</string>
+    <string name="insitu_clean_indexed_breakdown_title">Organized files breakdown</string>
+    <string name="insitu_clean_findings_title">Space checkup</string>
+    <string name="insitu_clean_none">None</string>
+    <string name="insitu_clean_view_action">View</string>
+    <string name="insitu_clean_view_list">View list</string>
+    <string name="insitu_clean_back_to_dashboard">Back to dashboard</string>
+    <string name="insitu_clean_finding_duplicate_desc">Identical copies; one recommended copy is kept</string>
+    <string name="insitu_clean_finding_large_desc">Big files you may archive or move to recycle bin</string>
+    <string name="insitu_clean_finding_residual_title">Uninstall leftovers</string>
+    <string name="insitu_clean_finding_residual_desc">Folders and configs left behind by uninstalled apps</string>
+    <string name="insitu_clean_finding_stale_title">Download fragments</string>
+    <string name="insitu_clean_finding_detail_title_large">Large files</string>
+    <string name="insitu_clean_finding_detail_title_duplicate">Duplicate files</string>
+    <string name="insitu_clean_finding_detail_title_residual">Uninstall leftovers</string>
+    <string name="insitu_clean_finding_detail_title_stale">Download fragments</string>
+    <string name="insitu_clean_finding_detail_meta">%1$d items · %2$s</string>
+    <string name="insitu_clean_finding_detail_protected">Protected and locked</string>
+    <string name="insitu_clean_finding_detail_close">Close</string>
+    <string name="insitu_clean_finding_detail_recycle">Move to recycle bin (%1$d selected)</string>
+    <string name="insitu_clean_finding_detail_empty">No items to view right now</string>
+    <string name="clean_protection_badge">Mod protection on</string>
+
+    <string name="insitu_clean_tab_overview">Suggestions</string>
+    <string name="insitu_clean_tab_recycle">Recycle bin</string>
+    <string name="insitu_clean_tab_audit">Activity log</string>
+
+    <string name="insitu_clean_protection_banner_title">Always-on protection is active</string>
+    <string name="insitu_clean_protection_banner_mod">App/game mods and dependencies: %1$d items (%2$s) locked, never checked by default</string>
+    <string name="insitu_clean_protection_banner_sensitive">Local-only sensitive files: %1$d items (%2$s), never sent out</string>
+    <string name="insitu_clean_protection_view_mod">View mod protection</string>
+    <string name="insitu_clean_protection_view_sensitive">View sensitive notes</string>
+
+    <string name="insitu_clean_banner_degraded">Some folders are measured in read-only degraded mode; results may be incomplete</string>
+    <string name="insitu_clean_banner_degraded_private_cache">Files that cloud drives and browsers keep in Android/data private caches cannot be read directly. Use the L0 share inbox or grant P1 Shizuku access first.</string>
+    <string name="insitu_clean_view_sources">View sources</string>
+    <string name="insitu_clean_permission_guide">Permission guide</string>
+    <string name="insitu_clean_banner_local_only">Local-only mode: files, index and annotations all stay on this phone.</string>
+    <string name="insitu_clean_configure_byok">Set up BYOK key</string>
+    <string name="insitu_clean_banner_partial_error">%1$d items could not be read. Other results are shown as usual.</string>
+    <string name="insitu_clean_view_failure_queue">View failure queue</string>
+    <string name="insitu_clean_retry_failed">Retry failed items</string>
+    <string name="insitu_clean_reauthorize">Grant access again</string>
+    <string name="insitu_clean_scanning_progress">Scanning locally and measuring storage…</string>
+    <string name="insitu_clean_cancel">Cancel</string>
+
+    <string name="insitu_clean_first_run_title">Start with a local scan</string>
+    <string name="insitu_clean_first_run_body">Scanning only reads file names, sizes and modification times to measure storage and build suggestions. Every candidate is unchecked by default and no original file is changed.</string>
+    <string name="insitu_clean_start_scan">Start local scan</string>
+    <string name="insitu_clean_rescan_now">Rescan now</string>
+    <string name="insitu_clean_expand_authorization">Expand access</string>
+    <string name="insitu_clean_last_scan_label">Last scan: %1$s</string>
+    <string name="insitu_clean_never_scanned">Never scanned</string>
+    <string name="insitu_clean_scan_actions_note">Rescan shared folders or expand file access anytime. Original file paths stay unchanged.</string>
+
+    <string name="insitu_clean_storage_title">Storage breakdown</string>
+    <string name="insitu_clean_storage_total">Total %1$s · Used %2$s (%3$d%%) · Free %4$s</string>
+    <string name="insitu_clean_storage_system_subtitle">System &amp; app private usage %1$s · Available %2$s</string>
+    <string name="insitu_clean_storage_note">Only indexed shared storage is measured; protected folders are listed separately</string>
+    <string name="insitu_clean_storage_band_a11y">Storage band: %1$d%% used, %2$d%% free</string>
+    <string name="insitu_clean_legend_item">%1$s %2$s · %3$d%%</string>
+
+    <string name="insitu_clean_seg_apk">APKs</string>
+    <string name="insitu_clean_seg_archive">Archives</string>
+    <string name="insitu_clean_seg_image">Images</string>
+    <string name="insitu_clean_seg_video">Audio &amp; video</string>
+    <string name="insitu_clean_seg_document">Documents</string>
+    <string name="insitu_clean_seg_mod_resource">Apps &amp; mods</string>
+    <string name="insitu_clean_seg_other">Other</string>
+    <string name="insitu_clean_seg_free">Free space</string>
+
+    <string name="insitu_clean_rules_title">Suggestions</string>
+    <string name="insitu_clean_rules_note">All unchecked by default. Only rules you manually check go to the preview confirmation.</string>
+
+    <string name="insitu_clean_rule_large_title">Large files</string>
+    <string name="insitu_clean_rule_large_desc">Big files you may archive or move to the recycle bin</string>
+    <string name="insitu_clean_rule_large_note">100 MB and above, sorted from largest to smallest</string>
+    <string name="insitu_clean_rule_expired_title">Expired downloads</string>
+    <string name="insitu_clean_rule_expired_desc">Files in Downloads untouched for over 30 days</string>
+    <string name="insitu_clean_rule_expired_note">Filtered by modification time; recent downloads never appear</string>
+    <string name="insitu_clean_rule_duplicate_title">Duplicate files</string>
+    <string name="insitu_clean_rule_duplicate_desc">Identical copies; only unprotected copies are listed</string>
+    <string name="insitu_clean_rule_duplicate_note">One recommended copy is kept per group; favorites and protected copies are excluded</string>
+    <string name="insitu_clean_rule_apk_title">Installed / old APKs</string>
+    <string name="insitu_clean_rule_apk_desc">APK files whose version is installed or newer on this phone</string>
+    <string name="insitu_clean_rule_apk_note">Only moves the APK file; installed apps are never uninstalled</string>
+    <string name="insitu_clean_rule_screenshots_title">Screenshots</string>
+    <string name="insitu_clean_rule_screenshots_desc">Older images in the screenshots folder</string>
+    <string name="insitu_clean_rule_screenshots_note">Only lists screenshot folder candidates, unchecked by default</string>
+    <string name="insitu_clean_rule_stale_title">Stale download fragments</string>
+    <string name="insitu_clean_rule_stale_desc">Unfinished download temp files untouched for over %1$d days</string>
+    <string name="insitu_clean_rule_stale_note">Covers unfinished suffixes such as .crdownload / .part / .!qb / .aria2</string>
+    <string name="insitu_clean_rule_stale_slider_label">Threshold: %1$d days</string>
+    <string name="insitu_clean_rule_stale_slider_a11y">Stale download fragment day threshold</string>
+    <string name="insitu_clean_rule_torrent_title">.torrent reminder</string>
+    <string name="insitu_clean_rule_torrent_desc">Torrent metadata already downloaded or unused for a long time</string>
+    <string name="insitu_clean_rule_torrent_note">Only moves .torrent metadata to the recycle bin; seeding folders stay in place and seeding data is never touched</string>
+    <string name="insitu_clean_rule_protected_count">%1$d more protected items are locked and unchecked by default</string>
+    <string name="insitu_clean_rule_count_meta">%1$d items · %2$s</string>
+    <string name="insitu_clean_rule_sample_more">and %1$d more</string>
+    <string name="insitu_clean_rule_checkbox_a11y">Select rule: %1$s</string>
+    <string name="insitu_clean_rule_selected_state">Checked</string>
+    <string name="insitu_clean_rule_unselected_state">Unchecked</string>
+    <string name="insitu_clean_rule_no_candidates">No candidates match the current threshold</string>
+
+    <string name="insitu_clean_summary_selected">%1$d rules · %2$d items · about %3$s to free</string>
+    <string name="insitu_clean_summary_none">No rule checked yet</string>
+    <string name="insitu_clean_generate_preview">Preview</string>
+
+    <string name="insitu_clean_recycle_title">Safe recycle bin</string>
+    <string name="insitu_clean_recycle_note">Kept for %1$d days by default. Restore returns files to original paths; purge cannot be undone.</string>
+    <string name="insitu_clean_recycle_empty">Recycle bin is empty</string>
+    <string name="insitu_clean_recycle_empty_hint">Files moved here are kept for 7 days and can be restored to original paths anytime.</string>
+    <string name="insitu_clean_recycle_remaining">Expires automatically in %1$d days</string>
+    <string name="insitu_clean_recycle_expiring">Expiring soon</string>
+    <string name="insitu_clean_recycle_original_path">Original path</string>
+    <string name="insitu_clean_recycle_recycle_path">Recycle location</string>
+    <string name="insitu_clean_recycle_deleted_at">Moved at: %1$s</string>
+    <string name="insitu_clean_recycle_restore">Restore to original path</string>
+    <string name="insitu_clean_recycle_purge">Purge…</string>
+
+    <string name="insitu_clean_purge_dialog_title">Purge this file?</string>
+    <string name="insitu_clean_purge_dialog_body">After purging, the file is removed from the phone and cannot be restored from the recycle bin.</string>
+    <string name="insitu_clean_purge_dialog_checkbox">I understand purging cannot be undone</string>
+    <string name="insitu_clean_purge_dialog_cancel">Cancel</string>
+    <string name="insitu_clean_purge_dialog_continue">Continue to preview</string>
+
+    <string name="insitu_clean_audit_title">Activity log</string>
+    <string name="insitu_clean_audit_note">Recent write actions are recorded here; recycle-bin related actions can be undone within 24 hours.</string>
+    <string name="insitu_clean_audit_empty">No activity yet</string>
+    <string name="insitu_clean_audit_empty_hint">Every move to recycle bin, restore or purge is recorded here.</string>
+    <string name="insitu_clean_audit_action_move">Moved to recycle bin</string>
+    <string name="insitu_clean_audit_action_residual">Cleared stale download fragments</string>
+    <string name="insitu_clean_audit_action_restore">Restored to original path</string>
+    <string name="insitu_clean_audit_action_undo">Undid an action</string>
+    <string name="insitu_clean_audit_action_purge">Purged recycle bin files</string>
+    <string name="insitu_clean_audit_action_other">Write action</string>
+    <string name="insitu_clean_audit_creator_clean_rule">Source: cleanup rule</string>
+    <string name="insitu_clean_audit_creator_user">Source: manual action</string>
+    <string name="insitu_clean_audit_creator_system">Source: system expiry</string>
+    <string name="insitu_clean_audit_creator_other">Source: other</string>
+    <string name="insitu_clean_audit_meta">%1$s · %2$d items · %3$s</string>
+    <string name="insitu_clean_audit_undoable_hours">Undo available within 24 hours (about %1$d h left)</string>
+    <string name="insitu_clean_audit_undo">Undo this action</string>
+    <string name="insitu_clean_audit_undo_expired">Past the 24-hour undo window</string>
+    <string name="insitu_clean_audit_irreversible">Cannot be undone</string>
+
+    <string name="insitu_clean_undo">Undo</string>
+
+    <plurals name="insitu_clean_snackbar_recycled">
+        <item quantity="one">%1$d item moved to recycle bin</item>
+        <item quantity="other">%1$d items moved to recycle bin</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_restored">
+        <item quantity="one">%1$d item restored to original path</item>
+        <item quantity="other">%1$d items restored to original path</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_purged">
+        <item quantity="one">%1$d item purged</item>
+        <item quantity="other">%1$d items purged</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_undone">
+        <item quantity="one">%1$d item undone</item>
+        <item quantity="other">%1$d items undone</item>
+    </plurals>
+</resources>

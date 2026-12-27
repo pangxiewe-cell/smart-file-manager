@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">Chat</string>
+    <string name="chat_subtitle">Search and ask against your local index. File citations come only from real search results.</string>
+    <string name="chat_budget_note">Outbound calls pass privacy and token budget checks, with payload preview on first send.</string>
+
+    <string name="chat_assistant_title">InSitu Assistant</string>
+    <string name="chat_history_open_a11y">Open conversation history</string>
+    <string name="chat_local_only_switch">Local search only (0 tokens)</string>
+    <string name="chat_turn_zero_tokens">0 tokens this turn</string>
+    <string name="chat_turn_tokens_only">%1$s tokens this turn</string>
+    <string name="chat_turn_tokens_with_cost">%1$s tokens this turn · est. %2$s</string>
+    <string name="chat_cost_amount_format">¥%1$s</string>
+
+    <string name="chat_s1_title">Delegate file tasks in one sentence</string>
+    <string name="chat_s1_lead">Try a quick prompt below, or type your request directly.</string>
+    <string name="chat_example_1">Group my files into custom categories by purpose</string>
+    <string name="chat_example_2">Find recently received documents</string>
+    <string name="chat_example_3">Check duplicate large files or leftover files</string>
+    <string name="chat_pill_local">Local</string>
+    <string name="chat_pill_online">Online</string>
+    <string name="chat_new_conversation">New chat</string>
+    <string name="chat_start_local_scan">Start local scan</string>
+
+    <string name="chat_s2_banner_default">Only inbox and authorized folders are in scope. APK version comparisons will show “Cannot compare · app list permission required”, while other searches still work.</string>
+    <string name="chat_view_permission_guide">View permission guide</string>
+    <string name="chat_local_mode_title">Local search mode · 0 tokens</string>
+    <string name="chat_s3_reason_budget">Daily or monthly token budget reached. No model request was sent; local search is unaffected.</string>
+    <string name="chat_s3_reason_paused">AI outbound calls are paused. Only local search runs and local features are unaffected.</string>
+    <string name="chat_s3_reason_offline">Network is unavailable, so local search is active. Model chat resumes once you reconnect.</string>
+    <string name="chat_s3_reason_switch">Local-only mode is on. Time, type, source and keyword queries use zero tokens.</string>
+    <string name="chat_s3_reason_no_key">No provider API key is configured yet. Local searches work; complex semantic questions need optional BYOK.</string>
+    <string name="chat_use_local_search">Use local search</string>
+    <string name="chat_go_govern_byok">Configure in Govern</string>
+    <string name="chat_s5_banner_default">%1$d item(s) not processed. Some results may be incomplete; retry or use local search.</string>
+    <string name="chat_retry">Retry</string>
+    <string name="chat_switch_local_short">Use local search</string>
+
+    <string name="chat_loading_local">Searching locally…</string>
+    <string name="chat_loading_local_hint">Querying the local index (%1$d items indexed); local results are kept even if cancelled.</string>
+    <string name="chat_loading_model">Waiting for model response (%1$s)… estimated %2$s</string>
+    <string name="chat_loading_default_model">Current model</string>
+    <string name="chat_loading_est_tokens">%1$d tokens</string>
+    <string name="chat_loading_est_unknown">unknown token use</string>
+    <string name="chat_cancel_request">Cancel request</string>
+    <string name="chat_input_hint">Ask about files, e.g. APKs from last week</string>
+    <string name="chat_add_working_set_a11y">Add a file to the working set</string>
+    <string name="chat_send">Send</string>
+
+    <string name="chat_clarification_default">Several files match this reference. Pick the one you mean:</string>
+    <string name="chat_clarification_empty">No candidate files available yet. Run a search or pick a file first.</string>
+    <string name="chat_candidate_path_format">Real path: %1$s</string>
+
+    <string name="chat_error_reason_format">Reason: %1$s</string>
+    <string name="chat_error_next_format">Next step: %1$s</string>
+    <string name="chat_err_auth_what">The model request did not complete and was not retried repeatedly.</string>
+    <string name="chat_err_auth_reason">The provider rejected the API key (401/403/404). It may have expired, lack permission or use a wrong model name.</string>
+    <string name="chat_err_auth_next">Check and re-enter the key in Govern. Local search remains available.</string>
+    <string name="chat_err_rate_what">The model request was rate limited; automatic retries stopped.</string>
+    <string name="chat_err_rate_reason">The provider returned HTTP 429 for rate or quota limits.</string>
+    <string name="chat_err_rate_next">Wait briefly and retry manually, or use local search now.</string>
+    <string name="chat_err_offline_what">Network is unavailable and this outbound request did not complete.</string>
+    <string name="chat_err_offline_reason">The device is offline or cannot reach the provider host.</string>
+    <string name="chat_err_offline_next">Use local search immediately; resend after reconnecting.</string>
+    <string name="chat_err_timeout_what">Timed out waiting for the model and stopped waiting.</string>
+    <string name="chat_err_timeout_reason">Network fluctuation or slow model response prevented a complete reply.</string>
+    <string name="chat_err_timeout_next">Retry manually once, or switch to local search.</string>
+    <string name="chat_err_perm_what">Part of the search scope is currently unavailable.</string>
+    <string name="chat_err_perm_reason">App list visibility is not granted or folder access expired, so the system limits reading.</string>
+    <string name="chat_err_perm_next">Open the permission guide or re-enable access in system settings. Authorized searches still work.</string>
+    <string name="chat_err_unknown_what">This answer could not be completed.</string>
+    <string name="chat_err_unknown_reason">The model service did not return a usable answer. Raw error bodies are omitted to protect privacy.</string>
+    <string name="chat_err_unknown_next">Retry later, or use local search to find files.</string>
+
+    <string name="chat_history_title">Conversation history</string>
+    <string name="chat_history_empty">No saved conversations yet. Your first question is stored locally on this device.</string>
+    <string name="chat_history_current">Current</string>
+
+    <string name="chat_mode_chat">Chat</string>
+    <string name="chat_mode_work">Work query</string>
+    <string name="chat_tier_l1_short">L1 Read-only</string>
+    <string name="chat_tier_l2_short">L2 Autonomous</string>
+    <string name="chat_tier_l3_short">L3 Full access</string>
+    <string name="chat_tier_dialog_title">Assistant authority tier</string>
+    <string name="chat_tier_dialog_intro">Choose what the assistant may do when handling file tasks. Every write can still be undone.</string>
+    <string name="chat_tier_l1_title">L1 Read-only and suggestions</string>
+    <string name="chat_tier_l1_desc">Search, explain and suggest only. No writes, moves or renames are issued.</string>
+    <string name="chat_tier_l2_title">L2 Logical autonomy</string>
+    <string name="chat_tier_l2_desc">Proposes categories and organization plans in-app; writes still show a pending preview card first.</string>
+    <string name="chat_tier_l3_title">L3 Full access and auto-confirm</string>
+    <string name="chat_tier_l3_desc">Low-risk actions may be auto-confirmed. All writes go to the in-app recycle bin and can be undone.</string>
+    <string name="chat_tier_selected_a11y">Selected</string>
+    <string name="chat_tier_dialog_close">Close</string>
+
+    <string name="chat_agent_steps_title">Steps (%1$d)</string>
+    <string name="chat_agent_steps_toggle_a11y">Expand or collapse steps</string>
+    <string name="chat_step_number_format">Step %1$d</string>
+    <string name="chat_step_ok_a11y">Completed</string>
+    <string name="chat_step_failed_a11y">Not completed</string>
+
+    <string name="chat_attachment_picker_title">Pick an attachment</string>
+    <string name="chat_attachment_search_hint">Search name or path</string>
+    <string name="chat_attachment_empty">No matching candidate files</string>
+    <string name="chat_attachment_close">Close</string>
+</resources>

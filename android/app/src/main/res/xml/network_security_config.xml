@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      cleartextTrafficPermitted 在平台层放开，仅为兼容用户动态配置的局域网 HTTP LLM 端点；
+      具体哪些 HTTP 地址可真正发起请求，由运行时 BaseUrlPolicy 与网络重定向策略强制限制。
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

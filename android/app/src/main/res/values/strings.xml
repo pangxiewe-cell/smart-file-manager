@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">原位 · InSitu</string>
+
+    <!-- 底部 3 Tab 导航与设置入口 -->
+    <string name="tab_classify">空间</string>
+    <string name="tab_chat">助手</string>
+    <string name="tab_clean">看板</string>
+    <string name="tab_govern">设置</string>
+    <string name="tab_settings">设置</string>
+    <string name="settings_open_cd">打开设置</string>
+    <string name="settings_back_cd">返回</string>
+
+    <!-- 一键权限引导 -->
+    <string name="auto_permission_title">开启文件访问与通知权限</string>
+    <string name="auto_permission_message">原位需要「全部文件访问权限」来索引本机文件，并申请通知权限以展示索引进度。文件仅在本地处理，不会擅自移动。</string>
+    <string name="auto_permission_confirm">一键开启全部权限</string>
+    <string name="auto_permission_later">稍后再说</string>
+    <string name="custom_category_created">已创建逻辑分类「%1$s」</string>
+    <string name="custom_category_deleted">已移除逻辑分类「%1$s」，文件位置不变</string>
+    <string name="custom_category_assigned">已归入「%1$s」</string>
+    <string name="custom_category_assign_failed">归入分类失败，请重试</string>
+    <string name="custom_cluster_done">分类整理完成：%1$d 个分类、%2$d 项归类已更新</string>
+    <string name="custom_cluster_analyzing">正在分析您的文件并生成自定义分类…</string>
+    <string name="custom_cluster_preview_done">AI 已生成 %1$d 个自定义分类，推荐 %2$d 个文件</string>
+    <string name="custom_cluster_empty">暂未生成新的分类建议</string>
+    <string name="custom_suggestions_accepted">已采纳 %1$d 项智能推荐</string>
+    <string name="custom_suggestions_rejected">已忽略 %1$d 项智能推荐</string>
+    <string name="residual_preview_empty">当前没有可预览的卸载残留项</string>
+
+    <!-- 分享接收页（L0 收件箱） -->
+    <string name="share_inbox_title">分享到原位</string>
+    <string name="share_inbox_summary">已收到 %1$d 个待入箱文件引用。</string>
+    <string name="share_inbox_empty">未检测到可接收的文件内容，请从其他应用重新选择分享。</string>
+    <string name="share_inbox_policy_note">文件只会写入原位收件箱目录并进入本地索引，原分享来源保持不变；移动或清理需另行预览确认。</string>
+    <string name="share_inbox_close">关闭</string>
+
+    <string name="share_inbox_working">正在安全复制文件到收件箱…</string>
+    <string name="share_inbox_result_success">已入箱 %1$d 个文件</string>
+    <string name="share_inbox_result_partial">已入箱 %1$d 个，%2$d 个失败</string>
+    <string name="share_inbox_result_failed">入箱失败，可在「治理 → 诊断日志」查看具体原因</string>
+    <string name="share_inbox_insufficient_space">存储空间不足，入箱已取消；可在「治理 → 诊断日志」查看详情</string>
+
+    <!-- 索引进度通知渠道 -->
+    <string name="channel_index_progress_name">索引进度</string>
+    <string name="channel_index_progress_desc">显示用户主动发起的本地索引进度通知。</string>
+    <string name="index_notification_title">原位 · InSitu 索引</string>
+    <string name="index_notification_preparing">正在准备本地索引…</string>
+    <string name="index_notification_scanning">索引中：已检查 %1$d 项，新收录 %2$d 项</string>
+    <string name="index_notification_done">索引完成：已检查 %1$d 项，新收录 %2$d 项</string>
+    <string name="index_notification_stopped">索引已停止</string>
+    <string name="index_notification_failed">索引未完成，已安全退出</string>
+    <string name="index_notification_action_stop">停止</string>
+
+    <!-- 启动兜底 -->
+    <string name="boot_failed">本地索引初始化未完成，请重试</string>
+    <string name="boot_retry">重试</string>
+    <string name="boot_copy_error">复制报错详情</string>
+
+    <!-- 存储授权门禁与扫描提示 -->
+    <string name="storage_permission_denied_scan_l0">未获得全部文件访问权限，本次仅整理原位收件箱</string>
+    <string name="storage_settings_unavailable">无法打开系统授权页面，请在系统设置中为本应用开启全部文件访问权限</string>
+    <string name="permission_guide_text">开启「全部文件访问权限」后可扫描下载、文档、相册及常见网盘目录；未开启时仅整理原位收件箱，已授权前不会后台读取全盘。</string>
+    <string name="sources_summary">当前已登记收录源 %1$d 个（L1 共享目录 %2$d 个）：%3$s</string>
+    <string name="sources_empty">尚未登记共享目录收录源，授权全部文件访问权限后可自动收录下载与常见网盘目录</string>
+    <string name="physical_browser_guide">请在系统目录选择器中查看物理目录；原位只读浏览，不会改动所选目录中的文件</string>
+    <string name="physical_browser_unavailable">未找到可用的系统目录选择器，可在系统「文件」应用中浏览目录</string>
+    <string name="failure_queue_summary">当前待关注的异常来源 %1$d 个，可点击「重新扫描」重试</string>
+    <string name="failure_queue_empty">当前没有待处理的扫描异常项</string>
+    <string name="share_inbox_info_text">在其他应用中选择「分享」或「用其他应用打开」，文件会复制到原位应用专属收件箱并完成本地分类索引，原文件保持不变。</string>
+    <string name="scan_started_l1">已开始扫描公共共享目录，进度与分类计数将实时更新</string>
+    <string name="scan_failed_see_diag">扫描未完成，可在「治理 → 诊断日志」查看具体原因</string>
+    <string name="scan_completed_summary">扫描完成，共索引 %1$d 项（耗时 %2$d 秒）</string>
+    <string name="scan_timeout_summary">扫描已到时暂停，本次已索引 %1$d 项，可再次点击补扫继续</string>
+    <string name="scan_cancelled_summary">已停止扫描，已完成的本地索引会保留</string>
+    <string name="scan_stage_running">正在扫描本地文件</string>
+    <string name="byok_save_success">模型配置与密钥已安全保存</string>
+    <string name="byok_save_failed">API 密钥保存失败，请复制诊断日志排查</string>
+    <string name="govern_self_check_issue">自检发现异常，可在「治理 → 诊断日志」查看详情</string>
+    <string name="govern_self_check_ok">权限与引擎正常：所有文件访问已开启 · 已索引 %1$d 项</string>
+    <string name="govern_self_check_missing_permission">缺少「所有文件访问」权限，已为您打开系统授权页</string>
+    <string name="govern_self_check_db_not_ready">本地数据库待修复，请复制诊断日志排查</string>
+    <string name="govern_open_all_files_settings_note">正在跳转系统「所有文件访问」设置页</string>
+    <string name="govern_copy_success">诊断报告已复制到剪贴板</string>
+    <string name="govern_copy_failed">复制诊断报告失败</string>
+    <string name="govern_share_failed">无法分享诊断日志</string>
+    <string name="govern_share_log_title">分享诊断日志</string>
+    <string name="govern_last_scan_summary">最近扫描：%1$s，已索引 %2$d 个文件</string>
+    <string name="preview_open_failed">无法打开或分享该文件，可在「治理 → 诊断日志」查看原因</string>
+</resources>

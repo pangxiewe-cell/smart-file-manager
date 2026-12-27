@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.insitu.me/v1/app_signature_rules.schema.json",
+  "title": "InSitu App and Game Mod Signature Rules v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "metadata", "rule_kind", "rules"],
+  "properties": {
+    "kind": { "const": "app_signature_rules" },
+    "schema_version": { "const": "1.0" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "rule_kind": { "const": "MOD_RESOURCE" },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": { "$ref": "#/$defs/modRule" }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "author", "description", "license", "exported_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "license": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "exported_at": { "type": "string", "minLength": 10, "maxLength": 40 }
+      }
+    },
+    "magicSig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hex", "offset"],
+      "properties": {
+        "hex": { "type": "string", "pattern": "^([0-9a-fA-F]{2}){1,16}$" },
+        "offset": { "type": "integer", "minimum": 0, "maximum": 4096 }
+      }
+    },
+    "modRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "name",
+        "enabled",
+        "priority",
+        "resource_type",
+        "confidence",
+        "protected_by_default",
+        "exclude_if_apk",
+        "match",
+        "manifest_proof_policy",
+        "host_app_hint"
+      ],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9_.-]{3,96}$", "maxLength": 96 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "resource_type": {
+          "enum": [
+            "mod",
+            "plugin",
+            "resource_pack",
+            "data_pack",
+            "obb",
+            "offline_model",
+            "font",
+            "software_resource",
+            "unknown"
+          ]
+        },
+        "confidence": { "type": "number", "minimum": 0.05, "maximum": 1.0 },
+        "protected_by_default": { "const": true },
+        "exclude_if_apk": { "const": true },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "extensions": {
+              "type": "array",
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z0-9]{1,12}$" }
+            },
+            "magic_signatures": {
+              "type": "array",
+              "maxItems": 8,
+              "items": { "$ref": "#/$defs/magicSig" }
+            },
+            "zip_entries_any": {
+              "type": "array",
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+            },
+            "zip_entries_all": {
+              "type": "array",
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+            },
+            "dir_globs": {
+              "type": "array",
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 2, "maxLength": 200 }
+            }
+          },
+          "anyOf": [
+            { "required": ["extensions"] },
+            { "required": ["magic_signatures"] },
+            { "required": ["zip_entries_any"] },
+            { "required": ["zip_entries_all"] },
+            { "required": ["dir_globs"] }
+          ]
+        },
+        "manifest_proof_policy": {
+          "enum": ["NONE", "REQUIRE_MINECRAFT_PACK_FORMAT_OR_SIBLING"]
+        },
+        "host_app_hint": { "type": "string", "maxLength": 120 }
+      }
+    }
+  }
+}

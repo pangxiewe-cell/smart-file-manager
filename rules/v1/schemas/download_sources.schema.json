@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.insitu.me/v1/download_sources.schema.json",
+  "title": "InSitu Download and Local Generated Sources v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "metadata",
+    "sources",
+    "partial_download_suffixes",
+    "stalled_fragment_rule",
+    "stability_policy"
+  ],
+  "properties": {
+    "kind": { "const": "download_sources" },
+    "schema_version": { "const": "1.0" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": { "$ref": "#/$defs/sourceTemplate" }
+    },
+    "partial_download_suffixes": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^\\.[a-z0-9!]{2,16}$",
+        "maxLength": 17
+      }
+    },
+    "stalled_fragment_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "default_min_stalled_days",
+        "min_allowed_days",
+        "max_allowed_days",
+        "require_confirm_snapshot_check",
+        "create_pending_action",
+        "move_to_recycle_bin"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "default_min_stalled_days": { "type": "integer", "minimum": 1, "maximum": 365 },
+        "min_allowed_days": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "max_allowed_days": { "type": "integer", "minimum": 7, "maximum": 365 },
+        "require_confirm_snapshot_check": { "const": true },
+        "create_pending_action": { "const": true },
+        "move_to_recycle_bin": { "const": true }
+      }
+    },
+    "stability_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monotonic_clock",
+        "min_observations",
+        "bypass_for_own_inbox_ingest",
+        "windows_ms"
+      ],
+      "properties": {
+        "monotonic_clock": { "const": true },
+        "min_observations": { "const": 2 },
+        "bypass_for_own_inbox_ingest": { "const": true },
+        "windows_ms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["screenshot", "camera", "generic", "local_ai_output", "obsidian_vault", "voice_recorder"],
+          "properties": {
+            "screenshot": { "type": "integer", "minimum": 0, "maximum": 300000 },
+            "camera": { "type": "integer", "minimum": 0, "maximum": 300000 },
+            "generic": { "type": "integer", "minimum": 0, "maximum": 300000 },
+            "local_ai_output": { "type": "integer", "minimum": 1000, "maximum": 300000 },
+            "obsidian_vault": { "type": "integer", "minimum": 1000, "maximum": 300000 },
+            "voice_recorder": { "type": "integer", "minimum": 5000, "maximum": 300000 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "author", "description", "license", "exported_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "license": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "exported_at": { "type": "string", "minLength": 10, "maxLength": 40 }
+      }
+    },
+    "sourceTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category_hint",
+        "path_templates",
+        "source_tag",
+        "channel_preference",
+        "saf_selectable",
+        "android_data_private",
+        "stability_profile",
+        "notes"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]{2,64}$", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category_hint": { "enum": ["DOWNLOAD_SOURCE", "LOCAL_GENERATED", "BT_SEEDING"] },
+        "path_templates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[^/\\\\:].*" }
+        },
+        "source_tag": {
+          "enum": [
+            "WECHAT",
+            "QQ",
+            "DOWNLOAD",
+            "BAIDU_NETDISK",
+            "QUARK",
+            "ALIYUNPAN",
+            "THUNDER",
+            "PAN123",
+            "BITTORRENT",
+            "SCREENSHOT",
+            "CAMERA",
+            "VOICE_RECORDER",
+            "OBSIDIAN",
+            "LOCAL_AI_OUTPUT",
+            "CUSTOM"
+          ]
+        },
+        "channel_preference": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "enum": ["L1", "L2", "L3", "L0"] }
+        },
+        "saf_selectable": { "type": "boolean" },
+        "android_data_private": { "type": "boolean" },
+        "stability_profile": {
+          "enum": ["SCREENSHOT", "CAMERA", "VOICE_RECORDER", "OBSIDIAN_VAULT", "LOCAL_AI_OUTPUT", "GENERIC"]
+        },
+        "include_extensions": {
+          "type": "array",
+          "maxItems": 80,
+          "items": { "type": "string", "pattern": "^[a-z0-9]{1,12}$" }
+        },
+        "notes": { "type": "string", "maxLength": 300 }
+      }
+    }
+  }
+}

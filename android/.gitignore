@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+.bootstrap/
+.local-sdk/
+.gradle-user-home/

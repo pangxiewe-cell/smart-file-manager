@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="classify_title">Space</string>
+    <string name="classify_subtitle">Files are grouped into virtual categories while their physical paths stay unchanged.</string>
+    <string name="classify_grid_summary">Browse %1$d primary virtual categories. Manual choices always take priority over auto detection.</string>
+
+    <string name="insitu_classify_brand_tagline">Files stay. Clarity follows.</string>
+    <string name="insitu_classify_rescan">Rescan now</string>
+    <string name="insitu_classify_search_a11y">Search files globally</string>
+    <string name="insitu_classify_search_placeholder">Search file name, original name or path</string>
+    <string name="insitu_classify_clear_search">Clear search</string>
+
+    <string name="insitu_classify_index_health_good">Index ready</string>
+    <string name="insitu_classify_index_health_partial">Partially ready</string>
+    <string name="insitu_classify_index_health_not_ready">Not ready</string>
+    <string name="insitu_classify_index_never_scanned">Never scanned</string>
+    <string name="insitu_classify_index_status">Last scan: %1$s · Channels: %2$s · %3$s</string>
+    <string name="insitu_classify_scanning_progress">Scanning locally, %1$d items indexed</string>
+    <string name="insitu_classify_scan_progress_determinate">Scanned %1$d / ~%2$d items · %3$d%%</string>
+    <string name="insitu_classify_scan_progress_indeterminate">Scanned %1$d items</string>
+    <string name="insitu_classify_stop_scan">Stop</string>
+    <string name="insitu_classify_cancel">Cancel</string>
+
+    <string name="insitu_classify_banner_degraded">Some folders are indexed in read-only degraded mode</string>
+    <string name="insitu_classify_banner_degraded_private_cache">Files that cloud drives and browsers keep in Android/data private caches cannot be read directly. Use the L0 share inbox or grant P1 Shizuku access first.</string>
+    <string name="insitu_classify_view_sources">View sources</string>
+    <string name="insitu_classify_permission_guide">Permission guide</string>
+    <string name="insitu_classify_banner_local_only">Local-only mode: files, index and annotations all stay on this phone.</string>
+    <string name="insitu_classify_configure_byok">Set up BYOK key</string>
+    <string name="insitu_classify_banner_partial_error">%1$d items could not be read. Other results are shown as usual.</string>
+    <string name="insitu_classify_view_failure_queue">View failure queue</string>
+    <string name="insitu_classify_retry_failed">Retry failed items</string>
+    <string name="insitu_classify_reauthorize">Grant access again</string>
+
+    <string name="insitu_classify_filter_all">All</string>
+    <string name="insitu_classify_filter_wechat">WeChat</string>
+    <string name="insitu_classify_filter_qq">QQ</string>
+    <string name="insitu_classify_filter_download">Downloads</string>
+    <string name="insitu_classify_filter_netdisk">Cloud drives</string>
+    <string name="insitu_classify_filter_bt">BT</string>
+    <string name="insitu_classify_filter_album">Album</string>
+    <string name="insitu_classify_filter_inbox">Inbox</string>
+    <string name="insitu_classify_filter_custom">Custom</string>
+
+    <string name="insitu_classify_netdisk_baidu">Baidu Netdisk</string>
+    <string name="insitu_classify_netdisk_quark">Quark</string>
+    <string name="insitu_classify_netdisk_aliyun">Aliyun Drive</string>
+    <string name="insitu_classify_netdisk_thunder">Thunder</string>
+    <string name="insitu_classify_netdisk_pan123">123 Pan</string>
+
+    <string name="insitu_classify_section_categories">Virtual categories</string>
+    <string name="insitu_classify_section_nature_title">Smart categories by file nature</string>
+    <string name="insitu_classify_nature_tagline">Auto-grouped by file nature · Files stay in place</string>
+    <string name="insitu_classify_expand_authorization">Expand access</string>
+    <string name="insitu_classify_source_filter_title">Filter by source (optional)</string>
+    <string name="insitu_classify_source_filter_subtitle">Nature categories come first; narrow by source only when needed</string>
+    <string name="insitu_classify_source_filter_active">Active source: %1$s</string>
+    <string name="insitu_classify_source_filter_expand">Expand source filters</string>
+    <string name="insitu_classify_source_filter_collapse">Collapse source filters</string>
+    <string name="insitu_classify_clear_source_filter">Clear source filter</string>
+    <string name="insitu_classify_clear_filter">Clear filter</string>
+    <string name="insitu_classify_filter_result_title">Filtered results</string>
+    <string name="insitu_classify_filter_result_count">%1$s · %2$d items</string>
+    <string name="insitu_classify_search_result_subtitle">Keyword search</string>
+    <string name="insitu_classify_filter_showing_first">Showing first %1$d items. Search by name or open a category above to see more.</string>
+    <string name="insitu_classify_browse_folders">Browse physical folders</string>
+    <string name="insitu_classify_browse_folders_sub">Browse real folder structure without changing paths</string>
+    <string name="insitu_classify_inbox">Share inbox</string>
+    <string name="insitu_classify_inbox_sub">Files shared from other apps land here first</string>
+    <string name="insitu_classify_inbox_count">%1$d items waiting for review</string>
+
+    <string name="insitu_classify_back_to_categories">Back to category grid</string>
+    <string name="insitu_classify_detail_meta">%1$s items · %2$s total</string>
+    <string name="insitu_classify_detail_search_placeholder">Search within this category</string>
+    <string name="insitu_classify_filter_recent_7_days">Last 7 days</string>
+    <string name="insitu_classify_filter_large_files">Large files</string>
+    <string name="insitu_classify_filter_favorite">Favorites</string>
+    <string name="insitu_classify_filter_tagged">Tagged</string>
+    <string name="insitu_classify_layout_switch">Switch between list and grid layout</string>
+    <string name="insitu_classify_selected_count">%1$d selected</string>
+    <string name="insitu_classify_select">Select</string>
+    <string name="insitu_classify_detail_empty">No files match the current filter</string>
+    <string name="insitu_classify_cancel_selection">Clear selection</string>
+    <string name="insitu_classify_select_all_unprotected">Select all unprotected</string>
+    <string name="insitu_classify_generate_preview">Preview (%1$d)</string>
+
+    <string name="insitu_classify_first_run_title">Start with a local scan</string>
+    <string name="insitu_classify_first_run_body">Scanning only reads file names, sizes and types to build a local index and virtual categories. No file is moved, renamed or modified.</string>
+    <string name="insitu_classify_start_scan">Start local scan</string>
+    <string name="insitu_classify_share_to_inbox">How to share files to the inbox</string>
+
+    <string name="insitu_classify_undo">Undo</string>
+    <string name="insitu_classify_apk_dialog_title">APK version comparison</string>
+    <string name="insitu_classify_close">Close</string>
+
+    <string name="insitu_classify_custom_space_title">Custom space</string>
+    <string name="insitu_classify_inbox_fav_title">Inbox &amp; Favorites</string>
+    <string name="insitu_classify_base_section_title">Base categories</string>
+    <string name="insitu_classify_base_document">Docs</string>
+    <string name="insitu_classify_base_image">Images</string>
+    <string name="insitu_classify_base_media">Media</string>
+    <string name="insitu_classify_base_apk">APKs</string>
+    <string name="insitu_classify_base_archive">Archives</string>
+    <string name="insitu_classify_base_software">Software</string>
+    <string name="insitu_classify_base_other">Other</string>
+    <string name="insitu_classify_new_category">+ New category</string>
+    <string name="insitu_classify_ai_cluster">✨ AI smart grouping</string>
+    <string name="insitu_classify_new_category_title">New custom category</string>
+    <string name="insitu_classify_new_category_path_label">Category path</string>
+    <string name="insitu_classify_new_category_path_placeholder">e.g. Study/Thesis</string>
+    <string name="insitu_classify_new_category_memory_label">Memory note (optional)</string>
+    <string name="insitu_classify_new_category_memory_placeholder">Optional memory hint, e.g. course or client name</string>
+    <string name="insitu_classify_confirm">OK</string>
+    <string name="insitu_classify_ai_cluster_title">AI smart grouping</string>
+    <string name="insitu_classify_ai_cluster_placeholder">Group by courses and receipts</string>
+    <string name="insitu_classify_suggestion_accept">✓ Accept</string>
+    <string name="insitu_classify_suggestion_ignore">✕ Dismiss</string>
+    <string name="insitu_classify_suggestions_header">Smart suggestions (%1$d)</string>
+    <string name="insitu_classify_suggestions_ignore_all">Ignore all</string>
+    <string name="insitu_classify_suggestions_accept_all">Accept all</string>
+    <string name="insitu_classify_custom_count">%1$d items</string>
+    <string name="insitu_classify_custom_empty_hint">Tap "+ New category" to create a custom folder with a memory note, then tap "AI smart grouping" to sort all files on this phone accurately</string>
+    <string name="insitu_classify_custom_leaf_hint">No subcategories here. Matching files are listed below.</string>
+    <string name="insitu_classify_custom_files_title">Filed items (%1$d)</string>
+
+    <string name="insitu_classify_move_title">Move to folder</string>
+    <string name="insitu_classify_move_target_label">Target folder</string>
+    <string name="insitu_classify_move_confirm">Preview move</string>
+    <string name="insitu_classify_rename_title">Rename</string>
+    <string name="insitu_classify_rename_label">New file name</string>
+    <string name="insitu_classify_rename_confirm">Preview rename</string>
+    <string name="insitu_classify_more_title">More actions</string>
+    <string name="insitu_classify_more_add_custom">Add to custom category</string>
+    <string name="insitu_classify_more_favorite">Favorite</string>
+    <string name="insitu_classify_more_unfavorite">Remove favorite</string>
+    <string name="insitu_classify_more_rename">Rename</string>
+    <string name="insitu_classify_more_move">Move to folder</string>
+    <string name="insitu_classify_more_share">Share</string>
+    <string name="insitu_classify_more_recycle">Move to recycle bin</string>
+    <string name="insitu_classify_pick_category_title">Choose a custom category</string>
+    <string name="insitu_classify_pick_category_path_label">Category path</string>
+    <string name="insitu_classify_pick_category_placeholder">Pick an existing category or type a new path</string>
+    <string name="insitu_classify_extract_target_title">Choose extract folder</string>
+    <string name="insitu_classify_extract_target_label">Target folder</string>
+    <string name="insitu_classify_extract_target_confirm">Preview extraction</string>
+    <string name="insitu_classify_custom_menu_cd">Category actions</string>
+    <string name="insitu_classify_custom_menu_match">Match files to this category</string>
+    <string name="insitu_classify_custom_menu_edit_hint">Edit memory hint</string>
+    <string name="insitu_classify_custom_menu_delete">Delete category</string>
+
+    <plurals name="insitu_classify_snackbar_moved">
+        <item quantity="one">%1$d item moved</item>
+        <item quantity="other">%1$d items moved</item>
+    </plurals>
+    <plurals name="insitu_classify_snackbar_recycled">
+        <item quantity="one">%1$d item moved to recycle bin</item>
+        <item quantity="other">%1$d items moved to recycle bin</item>
+    </plurals>
+    <plurals name="insitu_classify_snackbar_restored">
+        <item quantity="one">%1$d item restored</item>
+        <item quantity="other">%1$d items restored</item>
+    </plurals>
+</resources>

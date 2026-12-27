@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.insitu.me/v1/privacy_rules.schema.json",
+  "title": "InSitu Privacy Firewall Rules and Desensitization v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "metadata",
+    "firewall_policy",
+    "layer_dir_rules",
+    "layer_name_type_rules",
+    "layer_content_rules",
+    "manual_sensitive_tags",
+    "desensitize_rules"
+  ],
+  "properties": {
+    "kind": { "const": "privacy_rules" },
+    "schema_version": { "const": "1.0" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "firewall_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["combine_mode", "fail_closed", "default_max_scan_chars", "regex_engine"],
+      "properties": {
+        "combine_mode": { "const": "ANY_LAYER_MATCH" },
+        "fail_closed": { "const": true },
+        "default_max_scan_chars": { "type": "integer", "minimum": 1024, "maximum": 500000 },
+        "regex_engine": { "const": "RE2J_LINEAR" }
+      }
+    },
+    "layer_dir_rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/dirRule" }
+    },
+    "layer_name_type_rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/nameRule" }
+    },
+    "layer_content_rules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/contentRule" }
+    },
+    "manual_sensitive_tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 30 }
+    },
+    "desensitize_rules": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/desensitizeRule" }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "author", "description", "license", "exported_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "license": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "exported_at": { "type": "string", "minLength": 10, "maxLength": 40 }
+      }
+    },
+    "lockGuard": {
+      "type": "object",
+      "anyOf": [
+        {
+          "properties": {
+            "allow_public_change": { "const": true },
+            "outbound_scope": { "enum": ["LOCAL_ONLY", "PRIVATE_ENDPOINT", "PUBLIC"] }
+          }
+        },
+        {
+          "properties": {
+            "allow_public_change": { "const": false },
+            "locked_public": { "const": true },
+            "outbound_scope": { "enum": ["LOCAL_ONLY", "PRIVATE_ENDPOINT"] }
+          }
+        }
+      ]
+    },
+    "baseRuleProps": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "name",
+        "pattern_type",
+        "patterns",
+        "outbound_scope",
+        "builtin",
+        "locked_public",
+        "allow_public_change",
+        "enabled",
+        "priority",
+        "max_scan_chars"
+      ]
+    },
+    "dirRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/baseRuleProps" },
+        { "$ref": "#/$defs/lockGuard" }
+      ],
+      "required": ["rule_id", "name", "pattern_type", "patterns", "outbound_scope", "builtin", "locked_public", "allow_public_change", "enabled", "priority", "max_scan_chars"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9_.-]{3,96}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pattern_type": { "const": "GLOB" },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
+        "outbound_scope": { "enum": ["LOCAL_ONLY", "PRIVATE_ENDPOINT", "PUBLIC"] },
+        "builtin": { "type": "boolean" },
+        "locked_public": { "type": "boolean" },
+        "allow_public_change": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_scan_chars": { "type": "integer", "minimum": 1024, "maximum": 500000 }
+      }
+    },
+    "nameRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/baseRuleProps" },
+        { "$ref": "#/$defs/lockGuard" }
+      ],
+      "required": ["rule_id", "name", "pattern_type", "patterns", "extensions", "outbound_scope", "builtin", "locked_public", "allow_public_change", "enabled", "priority", "max_scan_chars"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9_.-]{3,96}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pattern_type": { "enum": ["EXTENSION_PLUS_KEYWORD", "KEYWORD_ANY"] },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": { "type": "string", "minLength": 1, "maxLength": 50 }
+        },
+        "extensions": {
+          "type": "array",
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9]{1,10}$" }
+        },
+        "outbound_scope": { "enum": ["LOCAL_ONLY", "PRIVATE_ENDPOINT", "PUBLIC"] },
+        "builtin": { "type": "boolean" },
+        "locked_public": { "type": "boolean" },
+        "allow_public_change": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_scan_chars": { "type": "integer", "minimum": 1024, "maximum": 500000 }
+      }
+    },
+    "contentRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/baseRuleProps" },
+        { "$ref": "#/$defs/lockGuard" }
+      ],
+      "required": [
+        "rule_id",
+        "name",
+        "pattern_type",
+        "patterns",
+        "extensions",
+        "outbound_scope",
+        "builtin",
+        "locked_public",
+        "allow_public_change",
+        "enabled",
+        "priority",
+        "max_scan_chars",
+        "builtin_detector",
+        "algorithm_check"
+      ],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9_.-]{3,96}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pattern_type": { "enum": ["REGEX", "BUILTIN_ALGORITHM"] },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+        },
+        "extensions": { "type": "array", "maxItems": 0 },
+        "outbound_scope": { "enum": ["LOCAL_ONLY", "PRIVATE_ENDPOINT", "PUBLIC"] },
+        "builtin": { "type": "boolean" },
+        "locked_public": { "type": "boolean" },
+        "allow_public_change": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_scan_chars": { "type": "integer", "minimum": 1024, "maximum": 500000 },
+        "builtin_detector": { "type": ["string", "null"], "maxLength": 40 },
+        "algorithm_check": { "enum": ["NONE", "GB11643_MOD11_2", "LUHN"] }
+      }
+    },
+    "desensitizeRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detector_id", "placeholder_prefix", "priority", "enabled_default", "requires_algorithm_check"],
+      "properties": {
+        "detector_id": {
+          "enum": ["CN_ID_CARD_18", "BANK_CARD_LUHN", "CN_PHONE_11", "EMAIL", "CN_PASSPORT", "IPV4"]
+        },
+        "placeholder_prefix": { "type": "string", "pattern": "^[A-Z]{2,12}$", "maxLength": 12 },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "enabled_default": { "type": "boolean" },
+        "requires_algorithm_check": { "enum": ["NONE", "GB11643_MOD11_2", "LUHN"] }
+      }
+    }
+  }
+}

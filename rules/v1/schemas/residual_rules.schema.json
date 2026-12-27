@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.insitu.me/v1/residual_rules.schema.json",
+  "title": "InSitu Uninstall Residual Directory Mapping Rules v1 (P1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "metadata",
+    "minimum_stage",
+    "detection_policy",
+    "user_asset_extensions",
+    "mappings"
+  ],
+  "properties": {
+    "kind": { "const": "residual_rules" },
+    "schema_version": { "const": "1.0" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "minimum_stage": { "const": "P1" },
+    "detection_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_package_not_installed",
+        "require_query_all_packages",
+        "never_touch_mod_resources",
+        "privacy_rule_exclusion",
+        "default_check_low_confidence",
+        "default_check_user_assets",
+        "android_data_channel_allowed"
+      ],
+      "properties": {
+        "require_package_not_installed": { "const": true },
+        "require_query_all_packages": { "const": true },
+        "never_touch_mod_resources": { "const": true },
+        "privacy_rule_exclusion": { "const": true },
+        "default_check_low_confidence": { "const": false },
+        "default_check_user_assets": { "const": false },
+        "android_data_channel_allowed": { "const": "L3_SHIZUKU" }
+      }
+    },
+    "user_asset_extensions": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 80,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]{2,8}$" }
+    },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": { "$ref": "#/$defs/mapping" }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "author", "description", "license", "exported_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "license": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "exported_at": { "type": "string", "minLength": 10, "maxLength": 40 }
+      }
+    },
+    "dirPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "pattern", "match_type", "confidence", "channel_allowed"],
+      "properties": {
+        "root": { "enum": ["STORAGE_ROOT", "DOWNLOAD", "PICTURES", "DCIM", "MOVIES", "MUSIC", "ANDROID_DATA"] },
+        "pattern": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[^/\\\\:].*" },
+        "match_type": { "enum": ["EXACT_DIRNAME", "GLOB"] },
+        "confidence": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "channel_allowed": { "enum": ["L1", "L3_SHIZUKU"] }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "package_name", "app_hint", "dir_patterns", "evidence_note"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[a-z0-9_.-]{3,96}$" },
+        "package_name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$",
+          "maxLength": 150
+        },
+        "app_hint": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dir_patterns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/dirPattern" }
+        },
+        "evidence_note": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    }
+  }
+}

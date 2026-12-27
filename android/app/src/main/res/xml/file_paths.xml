@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared_outbox" path="share/" />
+    <external-files-path name="insitu_ext_inbox" path="inbox/" />
+    <files-path name="insitu_int_inbox" path="inbox/" />
+    <files-path name="insitu_diag_logs" path="logs/" />
+    <external-path name="external_root" path="." />
+</paths>

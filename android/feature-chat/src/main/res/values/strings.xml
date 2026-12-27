@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">对话</string>
+    <string name="chat_subtitle">基于本地索引检索与问答；文件引用均来自真实检索结果。</string>
+    <string name="chat_budget_note">外发前经过隐私防火墙与预算检查，首次外发提供载荷预演。</string>
+
+    <string name="chat_assistant_title">原位助手</string>
+    <string name="chat_history_open_a11y">打开历史会话列表</string>
+    <string name="chat_local_only_switch">仅本地检索（0 Token）</string>
+    <string name="chat_turn_zero_tokens">本轮 0 Token</string>
+    <string name="chat_turn_tokens_only">本轮 %1$s Token</string>
+    <string name="chat_turn_tokens_with_cost">本轮 %1$s Token · 估算 %2$s</string>
+    <string name="chat_cost_amount_format">¥%1$s</string>
+
+    <string name="chat_s1_title">一句话交办文件事务</string>
+    <string name="chat_s1_lead">试试下面的指令，或直接在下方输入需求。</string>
+    <string name="chat_example_1">按用途帮我建自定义分类</string>
+    <string name="chat_example_2">找最近收到的文档</string>
+    <string name="chat_example_3">看看有哪些重复大文件或残留</string>
+    <string name="chat_pill_local">本地</string>
+    <string name="chat_pill_online">在线</string>
+    <string name="chat_new_conversation">新建会话</string>
+    <string name="chat_start_local_scan">开始本地扫描</string>
+
+    <string name="chat_s2_banner_default">当前仅显示收件箱或已授权目录；涉及安装包新旧版本的问题会提示「无法比对 · 需要应用列表权限」，其余检索正常。</string>
+    <string name="chat_view_permission_guide">查看权限说明</string>
+    <string name="chat_local_mode_title">本地检索模式 · 0 Token</string>
+    <string name="chat_s3_reason_budget">已达到日或月 Token 预算上限，本次未发起模型外发；本地检索不受影响。</string>
+    <string name="chat_s3_reason_paused">已暂停 AI 外发，当前仅使用本地检索，本地功能不受影响。</string>
+    <string name="chat_s3_reason_offline">当前网络不可用，已切换为本地检索，联网恢复后再使用模型问答。</string>
+    <string name="chat_s3_reason_switch">你已开启「仅本地检索」，时间、类型、来源与关键词查询均不产生 Token。</string>
+    <string name="chat_s3_reason_no_key">尚未配置 Provider API Key，本地时间、类型、来源与关键词检索照常可用；复杂语义理解需要可选 BYOK。</string>
+    <string name="chat_use_local_search">使用本地搜索</string>
+    <string name="chat_go_govern_byok">去治理页配置</string>
+    <string name="chat_s5_banner_default">%1$d 项未处理 · 部分结果可能不完整，可重试或改用本地搜索。</string>
+    <string name="chat_retry">重试</string>
+    <string name="chat_switch_local_short">改用本地搜索</string>
+
+    <string name="chat_loading_local">正在本地检索…</string>
+    <string name="chat_loading_local_hint">基于本地索引（已收录 %1$d 项）查询，通常很快完成，本地结果不会丢失。</string>
+    <string name="chat_loading_model">正在等待模型响应（%1$s）… 预计 %2$s</string>
+    <string name="chat_loading_default_model">当前模型</string>
+    <string name="chat_loading_est_tokens">%1$d Token</string>
+    <string name="chat_loading_est_unknown">估算用量未知</string>
+    <string name="chat_cancel_request">取消请求</string>
+    <string name="chat_input_hint">问问文件，例如：找上周的安装包</string>
+    <string name="chat_add_working_set_a11y">添加文件到工作集</string>
+    <string name="chat_send">发送</string>
+
+    <string name="chat_clarification_default">这个指代对应多个文件，请点选你具体指哪一个：</string>
+    <string name="chat_clarification_empty">当前没有可绑定的候选文件，请先检索或点选文件。</string>
+    <string name="chat_candidate_path_format">真实路径：%1$s</string>
+
+    <string name="chat_error_reason_format">原因：%1$s</string>
+    <string name="chat_error_next_format">下一步：%1$s</string>
+    <string name="chat_err_auth_what">本次模型请求未完成，未反复重试。</string>
+    <string name="chat_err_auth_reason">Provider 拒绝了 API Key（401/403/404），密钥可能失效、模型名有误或账号无访问权限。</string>
+    <string name="chat_err_auth_next">前往治理页核对并重新填写 Key；本地检索仍可正常使用。</string>
+    <string name="chat_err_rate_what">本次模型请求被限流，已停止自动重试。</string>
+    <string name="chat_err_rate_reason">Provider 返回 429 速率或配额限制。</string>
+    <string name="chat_err_rate_next">稍等片刻后手动重试，或先用本地搜索。</string>
+    <string name="chat_err_offline_what">网络连接不可用，本次外发未完成。</string>
+    <string name="chat_err_offline_reason">设备当前离线或无法连接目标 Provider 主机。</string>
+    <string name="chat_err_offline_next">改用本地搜索立即可得结果；恢复网络后可重新发送。</string>
+    <string name="chat_err_timeout_what">等待模型响应超时，已结束本次等待。</string>
+    <string name="chat_err_timeout_reason">网络波动或目标模型响应较慢，未拿到完整回复。</string>
+    <string name="chat_err_timeout_next">可手动重试一次，或改用本地搜索。</string>
+    <string name="chat_err_perm_what">部分检索条件当前无法执行。</string>
+    <string name="chat_err_perm_reason">未授予应用列表可见性或部分目录授权已失效，系统限制了读取范围。</string>
+    <string name="chat_err_perm_next">查看权限说明或在系统设置开启授权；已授权范围内检索照常可用。</string>
+    <string name="chat_err_unknown_what">本次回答未能完成。</string>
+    <string name="chat_err_unknown_reason">模型服务暂时未返回有效回答，原始错误内容已省略以保护隐私。</string>
+    <string name="chat_err_unknown_next">稍后重试，或改用本地搜索查找文件。</string>
+
+    <string name="chat_history_title">历史会话</string>
+    <string name="chat_history_empty">还没有保存的历史会话。提出第一个问题后会保存在本机。</string>
+    <string name="chat_history_current">当前会话</string>
+
+    <string name="chat_mode_chat">普通对话</string>
+    <string name="chat_mode_work">查询工作</string>
+    <string name="chat_tier_l1_short">L1 只读</string>
+    <string name="chat_tier_l2_short">L2 自治</string>
+    <string name="chat_tier_l3_short">L3 全权</string>
+    <string name="chat_tier_dialog_title">助手权限分级</string>
+    <string name="chat_tier_dialog_intro">选择助手在处理文件事务时可执行的范围；所有写入操作仍可撤销。</string>
+    <string name="chat_tier_l1_title">L1 只读与建议</string>
+    <string name="chat_tier_l1_desc">仅检索、解释并给出建议，不发起任何写入、移动或重命名操作。</string>
+    <string name="chat_tier_l2_title">L2 逻辑自治</string>
+    <string name="chat_tier_l2_desc">可在应用内生成分类与整理方案；写入前仍展示待确认预览卡片。</string>
+    <string name="chat_tier_l3_title">L3 完全访问与自动确认</string>
+    <string name="chat_tier_l3_desc">可自动确认低风险操作；所有写入均进入应用内回收箱，随时可撤销恢复。</string>
+    <string name="chat_tier_selected_a11y">当前已选中</string>
+    <string name="chat_tier_dialog_close">关闭</string>
+
+    <string name="chat_agent_steps_title">执行步骤（%1$d）</string>
+    <string name="chat_agent_steps_toggle_a11y">展开或收起执行步骤</string>
+    <string name="chat_step_number_format">步骤 %1$d</string>
+    <string name="chat_step_ok_a11y">已完成</string>
+    <string name="chat_step_failed_a11y">未完成</string>
+
+    <string name="chat_attachment_picker_title">选择附件文件</string>
+    <string name="chat_attachment_search_hint">搜索文件名或路径</string>
+    <string name="chat_attachment_empty">没有匹配的候选文件</string>
+    <string name="chat_attachment_close">关闭</string>
+</resources>

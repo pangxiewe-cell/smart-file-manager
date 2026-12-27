@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">看板</string>
+    <string name="clean_subtitle">存储空间与异常文件概览，所有处理先预览再确认</string>
+    <string name="insitu_clean_dashboard_headline">已整理文件 %1$s</string>
+    <string name="insitu_clean_dashboard_subtitle">机身已用 %1$s / %2$s · 系统与应用私有占用 %3$s · 可用 %4$s</string>
+    <string name="insitu_clean_device_storage_title">机身存储</string>
+    <string name="insitu_clean_device_storage_used">已用 %1$s / 总计 %2$s</string>
+    <string name="insitu_clean_kpi_indexed">已整理文件</string>
+    <string name="insitu_clean_kpi_apps">各应用占用</string>
+    <string name="insitu_clean_kpi_system">系统与保留</string>
+    <string name="insitu_clean_kpi_free">剩余可用</string>
+    <string name="insitu_clean_usage_unauthorized">未授权</string>
+    <string name="insitu_clean_view_exact_apps">查看各应用精确占用</string>
+    <string name="insitu_clean_top_apps_ranking">应用占用排行 (Top %1$d)</string>
+    <string name="insitu_clean_top_apps_expand_all">展开全部 (共 %1$d 个应用)</string>
+    <string name="insitu_clean_top_apps_collapse">收起</string>
+    <string name="insitu_clean_top_apps_empty_hint">已授权应用占用统计，但暂无可展示明细</string>
+    <string name="insitu_clean_top_apps_refresh">刷新统计</string>
+    <string name="insitu_clean_app_storage_parts">本体 %1$s · 数据 %2$s · 缓存 %3$s</string>
+    <string name="insitu_clean_indexed_breakdown_title">已整理文件构成</string>
+    <string name="insitu_clean_findings_title">空间体检</string>
+    <string name="insitu_clean_none">暂无</string>
+    <string name="insitu_clean_view_action">查看</string>
+    <string name="insitu_clean_view_list">查看清单</string>
+    <string name="insitu_clean_back_to_dashboard">返回看板</string>
+    <string name="insitu_clean_finding_duplicate_desc">内容相同的多副本，保留推荐项</string>
+    <string name="insitu_clean_finding_large_desc">体积较大的文件，按需归档或移入回收箱</string>
+    <string name="insitu_clean_finding_residual_title">卸载残留</string>
+    <string name="insitu_clean_finding_residual_desc">已卸载应用遗留的空目录与配置文件</string>
+    <string name="insitu_clean_finding_stale_title">下载残片</string>
+    <string name="insitu_clean_finding_detail_title_large">大文件</string>
+    <string name="insitu_clean_finding_detail_title_duplicate">重复文件</string>
+    <string name="insitu_clean_finding_detail_title_residual">卸载残留</string>
+    <string name="insitu_clean_finding_detail_title_stale">下载残片</string>
+    <string name="insitu_clean_finding_detail_meta">%1$d 项 · %2$s</string>
+    <string name="insitu_clean_finding_detail_protected">受保护，已锁定</string>
+    <string name="insitu_clean_finding_detail_close">关闭</string>
+    <string name="insitu_clean_finding_detail_recycle">移入回收箱 (已选 %1$d 项)</string>
+    <string name="insitu_clean_finding_detail_empty">当前暂无可查看的项目</string>
+    <string name="clean_protection_badge">模组保护已开启</string>
+
+    <string name="insitu_clean_tab_overview">清理建议</string>
+    <string name="insitu_clean_tab_recycle">回收箱</string>
+    <string name="insitu_clean_tab_audit">操作日志</string>
+
+    <string name="insitu_clean_protection_banner_title">常驻保护已开启</string>
+    <string name="insitu_clean_protection_banner_mod">软件/游戏模组与依赖资源：%1$d 项（%2$s）已锁定，清理默认不勾选</string>
+    <string name="insitu_clean_protection_banner_sensitive">仅本地敏感文件：%1$d 项（%2$s），绝不外发</string>
+    <string name="insitu_clean_protection_view_mod">查看模组保护</string>
+    <string name="insitu_clean_protection_view_sensitive">查看敏感说明</string>
+
+    <string name="insitu_clean_banner_degraded">部分目录仅能以只读降级方式统计，结果可能不完整</string>
+    <string name="insitu_clean_banner_degraded_private_cache">网盘与浏览器存放在 Android/data 私有缓存中的文件无法直接读取，可走 L0 分享收件箱或 P1 Shizuku 授权后再试。</string>
+    <string name="insitu_clean_view_sources">查看收录源</string>
+    <string name="insitu_clean_permission_guide">权限指引</string>
+    <string name="insitu_clean_banner_local_only">当前为仅本地模式：文件本体、索引与标注均留在手机本地。</string>
+    <string name="insitu_clean_configure_byok">配置 BYOK 密钥</string>
+    <string name="insitu_clean_banner_partial_error">有 %1$d 项未能读取，其余结果已正常展示。</string>
+    <string name="insitu_clean_view_failure_queue">查看失败队列</string>
+    <string name="insitu_clean_retry_failed">重试失败项</string>
+    <string name="insitu_clean_reauthorize">重新授权</string>
+    <string name="insitu_clean_scanning_progress">正在本地扫描并统计存储构成…</string>
+    <string name="insitu_clean_cancel">取消</string>
+
+    <string name="insitu_clean_first_run_title">先做一次本地扫描</string>
+    <string name="insitu_clean_first_run_body">扫描只读取文件名、大小与修改时间，用于统计存储构成并生成清理建议；所有候选默认不勾选，也不会改动任何原文件。</string>
+    <string name="insitu_clean_start_scan">开始本地扫描</string>
+    <string name="insitu_clean_rescan_now">立即补扫</string>
+    <string name="insitu_clean_expand_authorization">扩大授权范围</string>
+    <string name="insitu_clean_last_scan_label">上次扫描：%1$s</string>
+    <string name="insitu_clean_never_scanned">尚未扫描</string>
+    <string name="insitu_clean_scan_actions_note">可随时补扫共享目录或扩大文件访问授权，原文件位置保持不变。</string>
+
+    <string name="insitu_clean_storage_title">存储构成</string>
+    <string name="insitu_clean_storage_total">总容量 %1$s · 已用 %2$s（%3$d%%）· 剩余 %4$s</string>
+    <string name="insitu_clean_storage_system_subtitle">系统与应用私有占用 %1$s · 剩余可用 %2$s</string>
+    <string name="insitu_clean_storage_note">仅统计已索引的共享存储；受保护目录单列展示</string>
+    <string name="insitu_clean_storage_band_a11y">存储构成色带：已用 %1$d%%，剩余 %2$d%%</string>
+    <string name="insitu_clean_legend_item">%1$s %2$s · %3$d%%</string>
+
+    <string name="insitu_clean_seg_apk">安装包</string>
+    <string name="insitu_clean_seg_archive">压缩包</string>
+    <string name="insitu_clean_seg_image">图片</string>
+    <string name="insitu_clean_seg_video">音视频</string>
+    <string name="insitu_clean_seg_document">文档</string>
+    <string name="insitu_clean_seg_mod_resource">软件</string>
+    <string name="insitu_clean_seg_other">其他</string>
+    <string name="insitu_clean_seg_free">剩余空间</string>
+
+    <string name="insitu_clean_rules_title">清理建议</string>
+    <string name="insitu_clean_rules_note">全部默认不勾选；只有你手动勾选的规则候选才会进入预览确认。</string>
+
+    <string name="insitu_clean_rule_large_title">大文件</string>
+    <string name="insitu_clean_rule_large_desc">体积较大的文件，便于按需归档或移入回收箱</string>
+    <string name="insitu_clean_rule_large_note">阈值 100 MB 以上，按体积从大到小排列</string>
+    <string name="insitu_clean_rule_expired_title">过期下载</string>
+    <string name="insitu_clean_rule_expired_desc">下载目录中超过 30 天未修改的文件</string>
+    <string name="insitu_clean_rule_expired_note">按修改时间筛选，最近下载的文件不会出现</string>
+    <string name="insitu_clean_rule_duplicate_title">重复文件</string>
+    <string name="insitu_clean_rule_duplicate_desc">内容相同的多副本，仅列出非保护副本</string>
+    <string name="insitu_clean_rule_duplicate_note">每组保留推荐项；收藏与受保护副本已排除</string>
+    <string name="insitu_clean_rule_apk_title">已安装 / 旧版安装包</string>
+    <string name="insitu_clean_rule_apk_desc">本机已安装同版本或更新版本的 APK 安装包</string>
+    <string name="insitu_clean_rule_apk_note">仅移入安装包文件，不会卸载已安装应用</string>
+    <string name="insitu_clean_rule_screenshots_title">截图</string>
+    <string name="insitu_clean_rule_screenshots_desc">截图目录中的历史图片</string>
+    <string name="insitu_clean_rule_screenshots_note">仅列出截图目录候选，默认不勾选</string>
+    <string name="insitu_clean_rule_stale_title">烂尾下载残片</string>
+    <string name="insitu_clean_rule_stale_desc">超过 %1$d 天未修改的未完成下载临时文件</string>
+    <string name="insitu_clean_rule_stale_note">仅针对 .crdownload / .part / .!qb / .aria2 等未完成后缀</string>
+    <string name="insitu_clean_rule_stale_slider_label">阈值天数：%1$d 天</string>
+    <string name="insitu_clean_rule_stale_slider_a11y">烂尾下载残片天数阈值</string>
+    <string name="insitu_clean_rule_torrent_title">.torrent 种子提醒</string>
+    <string name="insitu_clean_rule_torrent_desc">已下载完成或长期未使用的种子元数据</string>
+    <string name="insitu_clean_rule_torrent_note">仅移入回收箱 .torrent 元数据；做种目录原位不动，绝不改动正在做种的数据文件</string>
+    <string name="insitu_clean_rule_protected_count">另有 %1$d 项受保护锁定，默认不勾选</string>
+    <string name="insitu_clean_rule_count_meta">%1$d 项 · %2$s</string>
+    <string name="insitu_clean_rule_sample_more">等 %1$d 项</string>
+    <string name="insitu_clean_rule_checkbox_a11y">选择规则：%1$s</string>
+    <string name="insitu_clean_rule_selected_state">已勾选</string>
+    <string name="insitu_clean_rule_unselected_state">未勾选</string>
+    <string name="insitu_clean_rule_no_candidates">当前阈值下没有符合条件的候选</string>
+
+    <string name="insitu_clean_summary_selected">已选 %1$d 条规则 · %2$d 项 · 预计释放 %3$s</string>
+    <string name="insitu_clean_summary_none">尚未勾选任何规则</string>
+    <string name="insitu_clean_generate_preview">生成预览</string>
+
+    <string name="insitu_clean_recycle_title">安全回收箱</string>
+    <string name="insitu_clean_recycle_note">默认保留 %1$d 天；恢复会回到原路径，彻底删除后无法恢复。</string>
+    <string name="insitu_clean_recycle_empty">回收箱是空的</string>
+    <string name="insitu_clean_recycle_empty_hint">移入回收箱的文件会先保留 7 天，期间可随时恢复到原路径。</string>
+    <string name="insitu_clean_recycle_remaining">剩余 %1$d 天自动过期</string>
+    <string name="insitu_clean_recycle_expiring">即将过期</string>
+    <string name="insitu_clean_recycle_original_path">原路径</string>
+    <string name="insitu_clean_recycle_recycle_path">回收箱位置</string>
+    <string name="insitu_clean_recycle_deleted_at">移入时间：%1$s</string>
+    <string name="insitu_clean_recycle_restore">恢复到原路径</string>
+    <string name="insitu_clean_recycle_purge">彻底删除…</string>
+
+    <string name="insitu_clean_purge_dialog_title">彻底删除此文件？</string>
+    <string name="insitu_clean_purge_dialog_body">彻底删除后文件将从手机中移除，无法通过回收箱恢复。</string>
+    <string name="insitu_clean_purge_dialog_checkbox">我已知晓彻底删除后无法恢复</string>
+    <string name="insitu_clean_purge_dialog_cancel">取消</string>
+    <string name="insitu_clean_purge_dialog_continue">继续（进入预览）</string>
+
+    <string name="insitu_clean_audit_title">操作审计日志</string>
+    <string name="insitu_clean_audit_note">记录最近的写操作；回收箱相关操作在 24 小时内可撤销。</string>
+    <string name="insitu_clean_audit_empty">暂无操作记录</string>
+    <string name="insitu_clean_audit_empty_hint">每次移入回收箱、恢复或彻底删除都会记录在这里。</string>
+    <string name="insitu_clean_audit_action_move">移入回收箱</string>
+    <string name="insitu_clean_audit_action_residual">清理烂尾下载残片</string>
+    <string name="insitu_clean_audit_action_restore">恢复到原路径</string>
+    <string name="insitu_clean_audit_action_undo">撤销操作</string>
+    <string name="insitu_clean_audit_action_purge">彻底删除回收箱文件</string>
+    <string name="insitu_clean_audit_action_other">写操作</string>
+    <string name="insitu_clean_audit_creator_clean_rule">来源：清理规则</string>
+    <string name="insitu_clean_audit_creator_user">来源：手动操作</string>
+    <string name="insitu_clean_audit_creator_system">来源：系统过期处理</string>
+    <string name="insitu_clean_audit_creator_other">来源：其他</string>
+    <string name="insitu_clean_audit_meta">%1$s · %2$d 项 · %3$s</string>
+    <string name="insitu_clean_audit_undoable_hours">24 小时内可撤销（剩余约 %1$d 小时）</string>
+    <string name="insitu_clean_audit_undo">撤销此操作</string>
+    <string name="insitu_clean_audit_undo_expired">已超过 24 小时撤销窗口</string>
+    <string name="insitu_clean_audit_irreversible">不可撤销</string>
+
+    <string name="insitu_clean_undo">撤销</string>
+
+    <plurals name="insitu_clean_snackbar_recycled">
+        <item quantity="other">已移入回收箱 %1$d 项</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_restored">
+        <item quantity="other">已恢复到原路径 %1$d 项</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_purged">
+        <item quantity="other">已彻底删除 %1$d 项</item>
+    </plurals>
+    <plurals name="insitu_clean_snackbar_undone">
+        <item quantity="other">已撤销 %1$d 项</item>
+    </plurals>
+</resources>

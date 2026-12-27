@@ -1,0 +1,233 @@
+name: InSitu CI — Red-Line Gates (G1–G7)
+
+# Triggers:
+#   - push / pull_request on main: all 7 blocking gates must pass
+#   - workflow_dispatch: one-click cloud APK build (Debug / Release / Both) and
+#     Artifact upload so maintainers can install directly on a phone.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Cloud APK build target (gates G1–G7 always run first)"
+        type: choice
+        default: both
+        options:
+          - both
+          - debug
+          - release
+      artifact_note:
+        description: "Optional note appended to artifact name (e.g. v0.1.0-m0)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: insitu-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3g -Dorg.gradle.daemon=false"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Static red-line gates: G2 (manifest + deps), G3 (secrets), G4 (UX copy),
+  # G5 (rules). Pure Python stdlib scripts, fast and deterministic.
+  # ---------------------------------------------------------------------------
+  static-gates:
+    name: "G2–G5 Static Gates (Manifest / Secrets / UX Copy / Rules)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # G2: permission whitelist + zero telemetry / okhttp boundary audit
+      - name: "G2 — Manifest permission whitelist & zero-telemetry dependency audit"
+        run: python3 tools/check_manifest_and_deps.py
+
+      # G3: repository-wide hardcoded secret scan (placeholders are skipped)
+      - name: "G3 — Hardcoded API key / token / private key scan"
+        run: python3 tools/check_secrets.py
+
+      # G4: 12 forbidden UX copy categories (docs/04 section 5.2)
+      - name: "G4 — UX Writing forbidden-phrase gate"
+        run: python3 tools/check_ux_copy.py
+
+      # G5: rules/v1/*.json size, strict JSON, no secret keys, no absolute paths,
+      # unique IDs, RE2/J-safe regex syntax
+      - name: "G5 — Built-in rule pack validation (rules/v1)"
+        run: python3 tools/validate_rules.py
+
+  # ---------------------------------------------------------------------------
+  # Android gates: G1 (Konsist architecture), G6 (16KB alignment on Release APK),
+  # G7 (unit tests + Debug build + Debug APK Artifact).
+  # ---------------------------------------------------------------------------
+  android-gates:
+    name: "G1 / G6 / G7 Android Architecture, Tests & APK Build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3 (for G6 checker)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+
+      - name: Cache Gradle wrapper and dependencies
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Prepare Gradle wrapper permissions
+        working-directory: .
+        run: chmod +x android/gradlew
+
+      # -----------------------------------------------------------------------
+      # G1: Konsist architecture boundary tests
+      #   - :core-domain has zero android.* / androidx.* / okhttp3.* imports
+      #   - only :core-ai may import okhttp3 / HttpURLConnection / URLConnection
+      #   - physical write/delete APIs confined to :core-storage whitelisted classes
+      # -----------------------------------------------------------------------
+      - name: "G1 — Konsist architecture boundary tests (:architecture-test:test)"
+        run: ./gradlew :architecture-test:test --stacktrace
+
+      # -----------------------------------------------------------------------
+      # G7: L1/L2 unit tests + Debug build + Debug APK artifact
+      # -----------------------------------------------------------------------
+      - name: "G7 — Unit tests and Debug build"
+        run: ./gradlew :core-domain:test testDebugUnitTest assembleDebug --stacktrace
+
+      - name: "G7 — Locate Debug APK"
+        id: locate_debug_apk
+        working-directory: .
+        run: |
+          set -euo pipefail
+          APK="$(find android/app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | sort | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "::error::Debug APK not found under android/app/build/outputs/apk/debug"
+            exit 1
+          fi
+          echo "apk_path=$APK" >> "$GITHUB_OUTPUT"
+          echo "Debug APK: $APK"
+
+      - name: "G7 — Upload Debug APK Artifact"
+        uses: actions/upload-artifact@v4
+        with:
+          name: insitu-debug-apk${{ inputs.artifact_note != '' && format('-{0}', inputs.artifact_note) || '' }}
+          path: ${{ steps.locate_debug_apk.outputs.apk_path }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: "G7 — Android pitfall static check & Debug APK .so exact-case gate"
+        working-directory: .
+        run: python3 tools/check_android_pitfalls.py --apk "${{ steps.locate_debug_apk.outputs.apk_path }}"
+
+      # -----------------------------------------------------------------------
+      # G6: Release APK 16KB page-size alignment (docs/03 section 6.4.2 V1/V2/V3)
+      # Optional signing secrets (INSITU_KEYSTORE_BASE64 / INSITU_KEYSTORE_PASSWORD /
+      # INSITU_KEY_ALIAS / INSITU_KEY_PASSWORD) are exported for build.gradle.kts to
+      # consume when configured; otherwise AGP produces an unsigned Release APK and
+      # the Debug APK artifact remains the directly installable build.
+      # -----------------------------------------------------------------------
+      - name: "G6 — Decode optional release keystore"
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: .
+        env:
+          INSITU_KEYSTORE_BASE64: ${{ secrets.INSITU_KEYSTORE_BASE64 }}
+          INSITU_KEYSTORE_PASSWORD: ${{ secrets.INSITU_KEYSTORE_PASSWORD }}
+          INSITU_KEY_ALIAS: ${{ secrets.INSITU_KEY_ALIAS }}
+          INSITU_KEY_PASSWORD: ${{ secrets.INSITU_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INSITU_KEYSTORE_BASE64:-}" ]; then
+            mkdir -p android/keystore
+            echo "$INSITU_KEYSTORE_BASE64" | base64 -d > android/keystore/insitu-release.jks
+            echo "INSITU_KEYSTORE_PATH=$GITHUB_WORKSPACE/android/keystore/insitu-release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore decoded from repository secrets."
+          else
+            echo "No INSITU_KEYSTORE_BASE64 secret configured; Release APK will be unsigned."
+          fi
+
+      - name: "G6 — Build Release APK"
+        run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: "G6 — Verify 16KB alignment (zipalign -c -P 16 + ELF PT_LOAD 0x4000)"
+        working-directory: .
+        run: |
+          set -euo pipefail
+          APK="$(find android/app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | sort | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "::error::Release APK not found under android/app/build/outputs/apk/release"
+            exit 1
+          fi
+          ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -name zipalign -type f | sort -V | tail -n 1)"
+          if [ -z "$ZIPALIGN" ]; then
+            echo "::error::zipalign not found under $ANDROID_HOME/build-tools"
+            exit 1
+          fi
+          echo "Release APK: $APK"
+          echo "zipalign: $ZIPALIGN"
+          # M0 note: OCR inference .so (libncnn.so / libonnxruntime.so) may not be
+          # bundled yet; --ocr-optional is removed once the OCR engine lands.
+          python3 tools/check_16kb_alignment.py \
+            --apk "$APK" \
+            --zipalign "$ZIPALIGN" \
+            --ocr-optional
+          echo "release_apk=$APK" >> "$GITHUB_OUTPUT"
+        id: verify_16kb
+
+      - name: "G7 — Android pitfall static check & Release APK .so exact-case gate"
+        working-directory: .
+        run: python3 tools/check_android_pitfalls.py --apk "${{ steps.verify_16kb.outputs.release_apk }}"
+
+      - name: "G6 / Manual — Upload Release APK Artifact"
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.build_type == 'release' || inputs.build_type == 'both') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: insitu-release-apk${{ inputs.artifact_note != '' && format('-{0}', inputs.artifact_note) || '' }}
+          path: ${{ steps.verify_16kb.outputs.release_apk }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: "G6 / Manual — Upload build reports on failure"
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: insitu-build-reports
+          path: |
+            android/**/build/reports/
+            android/**/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+          retention-days: 7
